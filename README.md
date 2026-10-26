@@ -55,4 +55,4 @@ diff -u testcase/lexer/simple.lexer sample.out
 
 ## AI 协作与来源
 
-[AI 协作说明](AI_INTERACTION.md)记录分工与协作过程，完整原始聊天需另附。项目基于 NKU-Compiler2025 教学框架及小组提供的词法版本继续完善，原框架代码和其中的来源注释予以保留。
+[AI 协作说明](AI_INTERACTION.md)记录分工与协作过程。项目基于 NKU-Compiler2025 教学框架继续完善，原框架代码和其中的来源注释予以保留。
