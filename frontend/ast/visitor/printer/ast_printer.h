@@ -59,6 +59,7 @@ namespace FE::AST
         void              popLast();
         void              withChild(bool isLast, const std::function<void()>& fn);
         std::vector<bool> lastStack;
+        std::string       prefix;
     };
 }  // namespace FE::AST
 

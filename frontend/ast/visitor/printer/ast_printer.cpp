@@ -5,9 +5,9 @@ namespace FE::AST
 {
     void ASTPrinter::emitPrefix(std::ostream& os) const
     {
-        if (lastStack.empty()) return;
-        for (size_t i = 0; i + 1 < lastStack.size(); ++i) { os << (lastStack[i] ? "    " : "|   "); }
-        os << (lastStack.back() ? "`-- " : "|-- ");
+        // Cache indentation instead of issuing one stream operation per
+        // ancestor for every node (long left-associative expressions are deep).
+        os << prefix;
     }
 
     void ASTPrinter::emitHeader(std::ostream& os, const std::string& text) const
@@ -16,10 +16,18 @@ namespace FE::AST
         os << text << "\n";
     }
 
-    void ASTPrinter::pushLast(bool isLast) { lastStack.push_back(isLast); }
+    void ASTPrinter::pushLast(bool isLast)
+    {
+        if (!lastStack.empty()) prefix.replace(prefix.size() - 4, 4, lastStack.back() ? "    " : "|   ");
+        lastStack.push_back(isLast);
+        prefix += isLast ? "`-- " : "|-- ";
+    }
     void ASTPrinter::popLast()
     {
-        if (!lastStack.empty()) lastStack.pop_back();
+        if (lastStack.empty()) return;
+        lastStack.pop_back();
+        prefix.resize(lastStack.size() * 4);
+        if (!lastStack.empty()) prefix.replace(prefix.size() - 4, 4, lastStack.back() ? "`-- " : "|-- ");
     }
 
     void ASTPrinter::withChild(bool isLast, const std::function<void()>& fn)
@@ -33,6 +41,7 @@ namespace FE::AST
     {
 
         lastStack.clear();
+        prefix.clear();
         *os << "ASTree\n";
 
         auto* stmts = node.getStmts();

@@ -14,6 +14,7 @@ namespace FE::AST
     void ASTPrinter::visit(FuncDeclStmt& node, std::ostream* os)
     {
         std::string sig = std::string("FuncDecl ") + node.entry->getName() + "(";
+        bool hasDimensionExpression = false;
         if (node.params && !node.params->empty())
         {
             bool first = true;
@@ -32,13 +33,17 @@ namespace FE::AST
                     for (size_t j = 0; j < p->dims->size(); ++j)
                     {
                         ExprNode* dimExpr = (*p->dims)[j];
-                        auto*     lit     = static_cast<LiteralExpr*>(dimExpr);
-
-                        int v = lit->literal.getInt();
-                        if (v < 0)
-                            paramStr += "[]";
+                        auto* lit = dynamic_cast<LiteralExpr*>(dimExpr);
+                        if (lit && lit->literal.type == intType)
+                        {
+                            int v = lit->literal.getInt();
+                            paramStr += v < 0 ? "[]" : "[" + std::to_string(v) + "]";
+                        }
                         else
-                            paramStr += "[" + std::to_string(v) + "]";
+                        {
+                            paramStr += "[expr]";
+                            hasDimensionExpression = true;
+                        }
                     }
                 }
 
@@ -51,6 +56,17 @@ namespace FE::AST
         sig += std::to_string(node.line_num);
         emitHeader(*os, sig);
 
+        // Dimensions are arbitrary expression nodes before Lab3 constant
+        // evaluation. Print their real subtrees; never downcast them blindly.
+        // Preserve the framework's compact format for literal-only parameters.
+        if (hasDimensionExpression)
+        {
+            withChild(node.body == nullptr, [&]() {
+                emitHeader(*os, "Parameters:");
+                for (size_t i = 0; i < node.params->size(); ++i)
+                    withChild(i + 1 == node.params->size(), [&]() { apply(*this, *(*node.params)[i], os); });
+            });
+        }
         if (node.body) withChild(true, [&]() { apply(*this, *node.body, os); });
     }
 

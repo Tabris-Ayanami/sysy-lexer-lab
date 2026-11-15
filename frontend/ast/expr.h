@@ -37,7 +37,7 @@ namespace FE::AST
 
       public:
         LeftValExpr(Entry* entry, std::vector<ExprNode*>* indices = nullptr, int line_num = -1, int col_num = -1)
-            : ExprNode(line_num, col_num), entry(entry), indices(indices)
+            : ExprNode(line_num, col_num), isLval(true), entry(entry), indices(indices)
         {}
         virtual ~LeftValExpr() override;
 

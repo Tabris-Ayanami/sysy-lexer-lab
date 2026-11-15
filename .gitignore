@@ -14,3 +14,10 @@ frontend/parser/yacc.h
 compile_commands.json
 
 sample.out
+
+# Lab2 检查和展示产生的文件
+frontend/parser/yacc.output
+frontend/parser/yacc.tab.c
+frontend/parser/yacc.tab.h
+evidence/
+tree.txt

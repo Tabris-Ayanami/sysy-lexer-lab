@@ -55,7 +55,14 @@ namespace FE
 
     AST::Root* Parser::parseAST_impl()
     {
-        _parser.parse();
+        // The returned tree belongs to the caller. Never return a stale tree
+        // after a failed parse (including a second parse on an exhausted stream).
+        ast = nullptr;
+        if (_parser.parse() != 0)
+        {
+            delete ast;
+            ast = nullptr;
+        }
         return ast;
     }
 }  // namespace FE

@@ -66,6 +66,7 @@ namespace FE::AST
     {
 
         std::string head = std::string("VarDeclaration, BaseType: ") + node.type->toString();
+        if (node.isConstDecl) head += ", const";
         emitHeader(*os, head);
         if (!node.decls) return;
         size_t cnt = node.decls->size();

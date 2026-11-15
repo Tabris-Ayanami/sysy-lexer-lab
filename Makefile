@@ -63,17 +63,19 @@ $(OBJ_DIR)/%.o: %.cpp | $(OBJ_DIR)
 
 $(GEN_OBJECTS): $(LEXER_FILES)
 
+# A clean parallel build has no .d files yet. Every source including parser.h
+# must wait for Bison/Flex output before compilation can start.
+$(OBJECTS) $(MAIN_OBJ): | $(LEXER_FILES)
+
 -include $(ALL_OBJECTS:.o=.d)
 
-$(BISON_H) $(BISON_C) $(LOC_H): $(BISON_SRC)
-	@bison -d --language=c++ --defines=$(BISON_H) -o $(BISON_C) $(BISON_SRC)
-	@if [ -f $(BISON_H) ]; then clang-format -i $(BISON_H); fi
-	@if [ -f $(BISON_C) ]; then clang-format -i $(BISON_C); fi
-	@if [ -f $(LOC_H) ]; then clang-format -i $(LOC_H); fi
+$(BISON_H) $(BISON_C) $(LOC_H) &: $(BISON_SRC)
+	@bison -Wall -Werror -d --language=c++ --defines=$(BISON_H) -o $(BISON_C) $(BISON_SRC)
+	@if command -v clang-format >/dev/null 2>&1; then clang-format -i $(BISON_H) $(BISON_C) $(LOC_H); fi
 
 $(LEXER_C): $(LEXER_SRC) $(BISON_H)
 	@flex --c++ --outfile=$(LEXER_C) $(LEXER_SRC)
-	@if [ -f $(LEXER_C) ]; then clang-format -i $(LEXER_C); fi
+	@if command -v clang-format >/dev/null 2>&1; then clang-format -i $(LEXER_C); fi
 
 clean:
 	rm -rf $(OBJ_DIR) $(BIN_DIR)
