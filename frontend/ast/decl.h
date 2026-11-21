@@ -71,6 +71,8 @@ namespace FE::AST
       public:
         ExprNode* lval;
         InitDecl* init;
+        VarAttr variable;                             // 语义检查得到的完整变量属性。
+        std::vector<std::pair<int, ExprNode*>> values;  // 显式初值的线性下标与表达式。
 
       public:
         VarDeclarator(ExprNode* lval, InitDecl* init = nullptr, int line_num = -1, int col_num = -1)

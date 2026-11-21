@@ -1,0 +1,7 @@
+// 使用 -semant 观察带位置的形状错误。
+int main() {
+    tensor int a[2][3];
+    tensor int b[4][2];
+    tensor int c[2][2] = a @ b;  // 左边的列数 3 不等于右边的行数 4。
+    return 0;
+}

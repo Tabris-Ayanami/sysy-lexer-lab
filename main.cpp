@@ -59,7 +59,7 @@ int main(int argc, char** argv)
     {
         string arg = argv[i];
 
-        if (arg == "-lexer" || arg == "-parser" || arg == "-llvm" || arg == "-S") { step = arg; }
+        if (arg == "-lexer" || arg == "-parser" || arg == "-semant" || arg == "-llvm" || arg == "-S") { step = arg; }
         else if (arg == "-o")
         {
             if (i + 1 < argc)
@@ -95,7 +95,7 @@ int main(int argc, char** argv)
     if (inputFile.empty())
     {
         cerr << "Error: No input file specified" << endl;
-        cerr << "Usage: " << argv[0] << " [-lexer|-parser|-llvm|-S] [-o output_file] input_file [-O]" << endl;
+        cerr << "Usage: " << argv[0] << " [-lexer|-parser|-semant|-llvm|-S] [-o output_file] input_file [-O]" << endl;
         return 1;
     }
 
@@ -270,6 +270,13 @@ int main(int argc, char** argv)
          */
         FE::AST::ASTChecker checker;
         bool                accept = apply(checker, *ast);
+        if (step == "-semant")
+        {
+            // 打印检查后的树。即使有错误，也可以看到其他子树上的类型信息。
+            FE::AST::ASTPrinter printer(true);
+            std::ostream* osPtr = outStream;
+            apply(printer, *ast, osPtr);
+        }
         if (!accept)
         {
             cerr << "Semantic check failed with " << checker.errors.size() << " errors." << endl;
@@ -277,6 +284,7 @@ int main(int argc, char** argv)
             ret = 1;
             goto cleanup_ast;
         }
+        if (step == "-semant") goto cleanup_ast;
 
         /*
          * Lab 3-2: 中间代码生成 (IR Generation)

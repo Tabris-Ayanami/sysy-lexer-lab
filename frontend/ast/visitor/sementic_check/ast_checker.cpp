@@ -5,10 +5,53 @@ namespace FE::AST
 {
     bool ASTChecker::visit(Root& node)
     {
-        // TODO(Lab3-1): 实现根节点的语义检查
-        // 重置符号表，遍历所有顶层语句进行检查，确保存在main函数
-        (void)node;
-        TODO("Lab3-1: Implement Root node semantic checking");
+        symTable.reset();  // 顶层声明都进入同一张全局表。
+        glbSymbols.clear();
+        errors.clear();
+        failedNodes.clear();
+        mainExists = false;
+        for (auto it = funcDecls.begin(); it != funcDecls.end(); )
+        {
+            if (it->second->body) it = funcDecls.erase(it);  // 保留框架已注册的库函数。
+            else ++it;
+        }
+        bool ok = true;
+        for (auto* item : *node.getStmts()) ok = apply(*this, *item) && ok;
+        if (!mainExists) ok = fail(node, "missing int main()") && ok;
+        return ok;
+    }
+
+    bool ASTChecker::fail(Node& node, const std::string& message)
+    {
+        if (!node.attr.error.empty()) node.attr.error += " | ";  // 一个节点可以有多个原因。
+        node.attr.error += message;
+        std::string location;
+        if (node.line_num > 0)
+            location = std::to_string(node.line_num) + ":" + std::to_string(node.col_num) + ": ";
+        errors.push_back(location + message);
+        failedNodes.push_back(&node);
+        return false;  // 调用方可以直接用 return fail(...) 报错。
+    }
+
+    bool ASTChecker::matchingShape(const std::vector<int>& left, const std::vector<int>& right)
+    {
+        if (left.size() != right.size()) return false;
+        for (size_t i = 0; i < left.size(); ++i)
+            if (left[i] != -1 && right[i] != -1 && left[i] != right[i]) return false;
+        return true;  // -1 是形参首维，运行时再用实际长度核对。
+    }
+
+    int ASTChecker::countElements(const std::vector<int>& dims, size_t first)
+    {
+        int count = 1;
+        for (size_t i = first; i < dims.size(); ++i) count *= dims[i];
+        return count;
+    }
+
+    VarValue ASTChecker::convertConstant(Type* type, const VarValue& value)
+    {
+        if (type == floatType) return VarValue(value.getFloat());
+        return VarValue(value.getInt());
     }
 
     void ASTChecker::libFuncRegister()

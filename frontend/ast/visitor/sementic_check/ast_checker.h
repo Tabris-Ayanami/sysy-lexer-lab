@@ -15,7 +15,7 @@ namespace FE::AST
      * Lab 3-1: 语义分析器 (Semantic Analyzer)
      *
      * 本文件定义了 ASTChecker 类，用于遍历 AST 并执行语义检查。
-     * 大部分 visit 方法已改为 TODO，需要你自己实现。
+     * 每个 visit 先检查子节点，再把得到的类型写入当前节点的 attr。
      *
      * 已保留的示例实现：
      * - libFuncRegister(): 注册 SysY 标准库函数
@@ -47,6 +47,11 @@ namespace FE::AST
 
         bool  funcHasReturn;
         Type* curFuncRetType;
+        FuncDeclStmt* currentFunction = nullptr;
+        Type* declarationType = nullptr;
+        bool constDeclaration = false;
+        bool retryTensorBody = false;
+        std::vector<Node*> failedNodes;
 
         size_t loopDepth;
 
@@ -135,6 +140,15 @@ namespace FE::AST
         ExprValue typeInfer(const ExprValue& operand, Operator op, const Node& node, bool& hasError);
         // 对二元表达式，若 lhs 与 rhs 的 isConstexpr 都为 true，则返回的 Value 也为编译期常量
         ExprValue typeInfer(const ExprValue& lhs, const ExprValue& rhs, Operator op, const Node& node, bool& hasError);
+
+        bool fail(Node& node, const std::string& message);
+        bool checkBlock(BlockStmt& block, bool newScope);
+        bool readDimensions(std::vector<ExprNode*>* expressions, std::vector<int>& dims, bool parameter, bool tensor);
+        bool flattenInitializer(InitDecl& init, VarDeclarator& variable, size_t depth, int start, int length);
+        static bool matchingShape(const std::vector<int>& left, const std::vector<int>& right);
+        static int countElements(const std::vector<int>& dims, size_t first = 0);
+        static VarValue convertConstant(Type* type, const VarValue& value);
+        bool tensorBinary(BinaryExpr& node);
     };
 }  // namespace FE::AST
 

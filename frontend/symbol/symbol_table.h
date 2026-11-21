@@ -3,6 +3,7 @@
 
 #include <frontend/symbol/isymbol_table.h>
 #include <map>
+#include <vector>
 
 namespace FE::Sym
 {
@@ -10,6 +11,12 @@ namespace FE::Sym
     {
         friend iSymTable<SymTable>;
 
+        // 每个块一张表，最后一张是当前作用域。
+        std::vector<std::map<Entry*, AST::VarAttr>> scopes;
+      public:
+        bool containsHere(Entry* entry) const;
+
+      private:
         void reset_impl();
 
         void              addSymbol_impl(Entry* entry, FE::AST::VarAttr& attr);

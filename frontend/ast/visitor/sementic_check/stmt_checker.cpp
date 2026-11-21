@@ -1,85 +1,147 @@
 #include <frontend/ast/visitor/sementic_check/ast_checker.h>
-#include <debug.h>
 
 namespace FE::AST
 {
     bool ASTChecker::visit(ExprStmt& node)
     {
-        // 示例实现：表达式语句的语义检查
-        // 空表达式直接通过，否则访问内部表达式
-        if (!node.expr) return true;
-        return apply(*this, *node.expr);
+        if (!node.expr) return true;  // 单独的分号没有子表达式。
+        bool ok = apply(*this, *node.expr);
+        node.attr = node.expr->attr;  // 语句树也显示表达式的类型。
+        return ok;
     }
 
     bool ASTChecker::visit(FuncDeclStmt& node)
     {
-        // TODO(Lab3-1): 实现函数声明的语义检查
-        // 检查作用域，记录函数信息，处理形参和函数体，检查返回语句
-        (void)node;
-        TODO("Lab3-1: Implement FuncDeclStmt semantic checking");
+        // 先登记函数名字，递归调用才能找到自己的声明。
+        const std::string& name = node.entry->getName();
+        if (symTable.containsHere(node.entry) || funcDecls.count(node.entry))
+            return fail(node, "redefinition of " + name);
+        funcDecls[node.entry] = &node;
+        currentFunction = &node;
+        curFuncRetType = node.retType;
+        node.attr.val.value.type = node.retType;
+        funcHasReturn = false;
+        bool ok = true;
+        if (name == "main")
+        {
+            mainExists = true;
+            if (node.retType != intType || (node.params && !node.params->empty()))
+                ok = fail(node, "main must have signature int main()");
+        }
+        auto checkFunctionBody = [&]() {
+            symTable.enterScope();  // 形参与函数最外层局部变量处于同一层。
+            bool bodyOK = true;
+            if (node.params)
+                for (auto* param : *node.params) bodyOK = apply(*this, *param) && bodyOK;
+            bodyOK = checkBlock(static_cast<BlockStmt&>(*node.body), false) && bodyOK;
+            symTable.exitScope();
+            return bodyOK;
+        };
+        size_t beforeBody = errors.size();
+        retryTensorBody = false;
+        bool bodyOK = checkFunctionBody();
+        if (retryTensorBody && !node.attr.dims.empty())
+        {
+            // 递归调用在前、确定形状的 return 在后时，用推断出的形状再检查一遍。
+            for (size_t i = beforeBody; i < failedNodes.size(); ++i) failedNodes[i]->attr.error.clear();
+            failedNodes.resize(beforeBody);
+            errors.resize(beforeBody);
+            funcHasReturn = false;
+            bodyOK = checkFunctionBody();
+        }
+        ok = bodyOK && ok;
+        if (node.retType != voidType && name != "main" && !funcHasReturn)
+            ok = fail(node, "non-void function requires a return value") && ok;
+        currentFunction = nullptr;
+        curFuncRetType = voidType;
+        return ok;
     }
 
     bool ASTChecker::visit(VarDeclStmt& node)
     {
-        // TODO(Lab3-1): 实现变量声明语句的语义检查
-        // 空声明直接通过，否则委托给变量声明处理
-        (void)node;
-        TODO("Lab3-1: Implement VarDeclStmt semantic checking");
+        bool ok = apply(*this, *node.decl);
+        node.attr.val = node.decl->attr.val;
+        return ok;
     }
 
-    bool ASTChecker::visit(BlockStmt& node)
+    bool ASTChecker::checkBlock(BlockStmt& block, bool newScope)
     {
-        // TODO(Lab3-1): 实现块语句的语义检查
-        // 进入新作用域，逐条访问语句，退出作用域
-        (void)node;
-        TODO("Lab3-1: Implement BlockStmt semantic checking");
+        if (newScope) symTable.enterScope();
+        bool ok = true;
+        for (auto* item : *block.stmts) ok = apply(*this, *item) && ok;
+        if (newScope) symTable.exitScope();
+        return ok;
     }
+
+    bool ASTChecker::visit(BlockStmt& node) { return checkBlock(node, true); }
 
     bool ASTChecker::visit(ReturnStmt& node)
     {
-        // TODO(Lab3-1): 实现返回语句的语义检查
-        // 设置返回标记，检查作用域，检查返回值类型匹配
-        (void)node;
-        TODO("Lab3-1: Implement ReturnStmt semantic checking");
+        // 先标注子表达式，再核对函数的返回类型。
+        bool ok = !node.retExpr || apply(*this, *node.retExpr);
+        if (!currentFunction) return fail(node, "return outside a function");
+        if (!node.retExpr)
+        {
+            if (curFuncRetType == voidType) return ok;
+            return fail(node, "missing return value");
+        }
+        if (!ok) return false;
+        if (curFuncRetType == voidType) return fail(node, "void function cannot return a value");
+
+        auto& result = node.retExpr->attr;
+        Type* type = result.val.value.type;
+        if (isTensor(curFuncRetType))
+        {
+            if (type != curFuncRetType || result.dims.empty() || result.dims.front() < 0)
+                return fail(node, "tensor return requires the declared element type and a fixed shape");
+            auto& shape = currentFunction->attr.dims;
+            if (shape.empty()) shape = result.dims;  // 从 return 推断函数头没有写出的返回形状。
+            if (shape != result.dims) return fail(node, "inconsistent shapes of returned tensors");
+        }
+        else if (!isScalar(type)) return fail(node, "return value must be a scalar");
+        node.attr.val.value.type = curFuncRetType;
+        node.attr.dims = result.dims;
+        funcHasReturn = true;
+        return true;
     }
 
     bool ASTChecker::visit(WhileStmt& node)
     {
-        // TODO(Lab3-1): 实现while循环的语义检查
-        // 检查作用域，访问条件表达式，管理循环深度，访问循环体
-        (void)node;
-        TODO("Lab3-1: Implement WhileStmt semantic checking");
+        bool ok = apply(*this, *node.cond);
+        if (ok && !isScalar(node.cond->attr.val.value.type)) ok = fail(*node.cond, "condition must be a scalar");
+        ++loopDepth;  // 此时访问的 break/continue 属于这个循环。
+        ok = apply(*this, *node.body) && ok;
+        --loopDepth;
+        return ok;
     }
 
     bool ASTChecker::visit(IfStmt& node)
     {
-        // TODO(Lab3-1): 实现if语句的语义检查
-        // 检查作用域，访问条件表达式，分别访问then和else分支
-        (void)node;
-        TODO("Lab3-1: Implement IfStmt semantic checking");
+        bool ok = apply(*this, *node.cond);
+        if (ok && !isScalar(node.cond->attr.val.value.type)) ok = fail(*node.cond, "condition must be a scalar");
+        ok = apply(*this, *node.thenStmt) && ok;
+        if (node.elseStmt) ok = apply(*this, *node.elseStmt) && ok;
+        return ok;
     }
 
-    bool ASTChecker::visit(BreakStmt& node)
-    {
-        // TODO(Lab3-1): 实现break语句的语义检查
-        // 检查是否在循环内使用
-        (void)node;
-        TODO("Lab3-1: Implement BreakStmt semantic checking");
-    }
-
-    bool ASTChecker::visit(ContinueStmt& node)
-    {
-        // TODO(Lab3-1): 实现continue语句的语义检查
-        // 检查是否在循环内使用
-        (void)node;
-        TODO("Lab3-1: Implement ContinueStmt semantic checking");
-    }
+    bool ASTChecker::visit(BreakStmt& node) { return loopDepth > 0 || fail(node, "break outside a loop"); }
+    bool ASTChecker::visit(ContinueStmt& node) { return loopDepth > 0 || fail(node, "continue outside a loop"); }
 
     bool ASTChecker::visit(ForStmt& node)
     {
-        // TODO(Lab3-1): 实现for循环的语义检查
-        // 检查作用域，访问初始化、条件、步进表达式，管理循环深度
-        (void)node;
-        TODO("Lab3-1: Implement ForStmt semantic checking");
+        // 框架保留的 for 节点沿用 while 的条件检查。
+        symTable.enterScope();
+        bool ok = !node.init || apply(*this, *node.init);
+        if (node.cond)
+        {
+            if (!apply(*this, *node.cond)) ok = false;
+            else if (!isScalar(node.cond->attr.val.value.type)) ok = fail(*node.cond, "condition must be a scalar");
+        }
+        if (node.step) ok = apply(*this, *node.step) && ok;
+        ++loopDepth;
+        if (node.body) ok = apply(*this, *node.body) && ok;
+        --loopDepth;
+        symTable.exitScope();
+        return ok;
     }
-}  // namespace FE::AST
+}

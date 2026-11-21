@@ -16,6 +16,21 @@ namespace FE::AST
         os << text << "\n";
     }
 
+    void ASTPrinter::emitNode(std::ostream& os, const std::string& text, const Node& node) const
+    {
+        if (!showTypes) { emitHeader(os, text); return; }  // 保持原 -parser 输出格式。
+        std::string suffix;
+        if (!node.attr.error.empty()) suffix = " [type error: " + node.attr.error + "]";
+        else
+        {
+            suffix = " [type: " + node.attr.val.value.type->toString();
+            for (int dim : node.attr.dims)
+                suffix += dim == -1 ? "[]" : "[" + std::to_string(dim) + "]";
+            suffix += "]";
+        }
+        emitHeader(os, text + suffix);
+    }
+
     void ASTPrinter::pushLast(bool isLast)
     {
         if (!lastStack.empty()) prefix.replace(prefix.size() - 4, 4, lastStack.back() ? "    " : "|   ");
@@ -42,7 +57,7 @@ namespace FE::AST
 
         lastStack.clear();
         prefix.clear();
-        *os << "ASTree\n";
+        emitNode(*os, "ASTree", node);
 
         auto* stmts = node.getStmts();
         if (!stmts) return;

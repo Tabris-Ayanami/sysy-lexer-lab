@@ -46,26 +46,101 @@ namespace ME
         // llvm memset
         decls.emplace_back(new FuncDeclInst(
             DataType::VOID, "llvm.memset.p0.i32", {DataType::PTR, DataType::I8, DataType::I32, DataType::I1}));
+        decls.emplace_back(new FuncDeclInst(DataType::VOID, "llvm.trap"));  // 捕捉运行期张量形状不匹配。
     }
 
     void ASTCodeGen::handleGlobalVarDecl(FE::AST::VarDeclStmt* decls, Module* m)
     {
-        // TODO(Lab 3-2): 生成全局变量声明 IR（支持标量与数组的初值）
-        (void)decls;
-        (void)m;
-        TODO("Lab3-2: Implement global var declaration IR generation");
+        for (auto* item : *decls->decl->decls)
+        {
+            auto& lhs = static_cast<FE::AST::LeftValExpr&>(*item->lval);
+            const auto& attr = glbSymbols.at(lhs.entry);  // 语义检查已求出全局初值。
+            DataType type = convert(FE::AST::elementType(attr.type));
+            const std::string& name = lhs.entry->getName();
+            if (!attr.arrayDims.empty()) m->globalVars.push_back(new GlbVarDeclInst(type, name, attr));
+            else
+            {
+                Operand* init = attr.initList.empty() ? nullptr : immediate(type, attr.initList.front());
+                m->globalVars.push_back(new GlbVarDeclInst(type, name, init));
+            }
+        }
     }
 
     void ASTCodeGen::visit(FE::AST::Root& node, Module* m)
     {
-        // 示例：注册库函数
         libFuncRegister(m);
+        for (auto* statement : *node.getStmts())
+        {
+            if (statement->isVarDeclStmt()) handleGlobalVarDecl(static_cast<FE::AST::VarDeclStmt*>(statement), m);
+            else apply(*this, *statement, m);
+        }
+    }
 
-        // TODO(Lab 3-2): 生成模块级 IR
-        // 处理顶层语句：全局变量声明、函数定义等
-        (void)node;
-        (void)m;
-        TODO("Lab3-2: Implement Root IR generation");
+    Operand* ASTCodeGen::immediate(DataType type, const FE::AST::VarValue& value)
+    {
+        if (type == DataType::F32) return getImmeF32Operand(value.getFloat());
+        return getImmeI32Operand(value.getInt());
+    }
+
+    Operand* ASTCodeGen::read(DataType type, Operand* pointer)
+    {
+        auto reg = getNewRegId();
+        insert(createLoadInst(type, pointer, reg));  // 地址与加载出的值是不同的操作数。
+        return getRegOperand(reg);
+    }
+
+    Operand* ASTCodeGen::offset(DataType type, Operand* pointer, Operand* index)
+    {
+        auto reg = getNewRegId();
+        insert(createGEP_I32Inst(type, pointer, {}, {index}, reg));  // 将线性元素下标换成地址。
+        return getRegOperand(reg);
+    }
+
+    Operand* ASTCodeGen::calculate(Operator op, DataType type, Operand* left, Operand* right)
+    {
+        auto* reg = getRegOperand(getNewRegId());
+        insert(new ArithmeticInst(op, type, left, right, reg));
+        return reg;
+    }
+
+    Operand* ASTCodeGen::changeType(Operand* value, DataType from, DataType to)
+    {
+        if (from == to) return value;
+        if (from == DataType::I1 && to == DataType::F32)
+            return changeType(changeType(value, from, DataType::I32), DataType::I32, to);
+        auto* reg = getRegOperand(getNewRegId());
+        if (from == DataType::I1) insert(new ZextInst(from, to, value, reg));
+        else if (to == DataType::I1 && from == DataType::F32)
+            insert(new FcmpInst(from, FCmpOp::UNE, value, getImmeF32Operand(0), reg));
+        else if (to == DataType::I1)
+            insert(new IcmpInst(from, ICmpOp::NE, value, getImmeI32Operand(0), reg));
+        else if (from == DataType::F32) insert(new FP2SIInst(value, reg));
+        else insert(new SI2FPInst(value, reg));
+        return reg;
+    }
+
+    void ASTCodeGen::jump(Block* target)
+    {
+        if (!terminated()) insert(createBranchInst(target->blockId));  // ret 后面不能再接 br。
+    }
+
+    void ASTCodeGen::branch(Operand* test, Block* yes, Block* no)
+    {
+        insert(new BrCondInst(test, getLabelOperand(yes->blockId), getLabelOperand(no->blockId)));
+    }
+
+    bool ASTCodeGen::terminated() const
+    {
+        return !curBlock->insts.empty() && curBlock->insts.back()->isTerminator();
+    }
+
+    Operand* ASTCodeGen::allocate(DataType type, const std::vector<int>& shape, Operand* count)
+    {
+        auto reg = getNewRegId();
+        auto* slot = createAllocaInst(type, reg, shape);
+        slot->count = count;
+        entryBlock->insert(slot);  // 在函数入口分配，循环里的语句不用每轮重新开栈空间。
+        return getRegOperand(reg);
     }
 
     LoadInst* ASTCodeGen::createLoadInst(DataType t, Operand* ptr, size_t resReg)

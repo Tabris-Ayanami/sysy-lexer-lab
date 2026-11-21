@@ -89,6 +89,7 @@
 %token <long long> LL_CONST
 %token <float> FLOAT_CONST
 %token INT FLOAT VOID
+%token TENSOR MATMUL  // 扩展关键字 tensor 及矩阵乘法 @。
 %token PLUS MINUS STAR SLASH MOD ASSIGN EQ NE LT GT LE GE NOT AND OR
 %token <std::string> STR_CONST ERR_TOKEN SLASH_COMMENT IDENT
 %token IF ELSE FOR WHILE CONTINUE BREAK SWITCH CASE GOTO DO RETURN CONST
@@ -139,7 +140,12 @@ TOP_LIST:
 TOP: DECL { $$ = take($1); } | FUNC_DEF { $$ = take($1); } ;
 
 // 变量和形参只允许 int/float；void 单独写在函数规则里。
-BTYPE: INT { $$ = intType; } | FLOAT { $$ = floatType; } ;
+BTYPE:
+    INT          { $$ = intType; }
+  | FLOAT        { $$ = floatType; }
+  | TENSOR INT   { $$ = tensorType(intType); }  // 各维长度由声明或 return 决定。
+  | TENSOR FLOAT { $$ = tensorType(floatType); }
+    ;
 
 // 2. 声明：int a,b; 和 const int a=1,b=2; 分开处理。
 // const 的每一项都必须有初值，不能借用“允许无初值”的变量定义规则。
@@ -312,6 +318,7 @@ MUL:
   | MUL STAR UNARY { $$ = new BinaryExpr(Operator::MUL, take($1), take($3), @1.begin.line, @1.begin.column); }
   | MUL SLASH UNARY { $$ = new BinaryExpr(Operator::DIV, take($1), take($3), @1.begin.line, @1.begin.column); }
   | MUL MOD UNARY { $$ = new BinaryExpr(Operator::MOD, take($1), take($3), @1.begin.line, @1.begin.column); }
+  | MUL MATMUL UNARY { $$ = new BinaryExpr(Operator::MATMUL, take($1), take($3), @1.begin.line, @1.begin.column); }
     ;
 // 一元运算的节点位置取运算符；函数调用也属于这一层。
 UNARY:

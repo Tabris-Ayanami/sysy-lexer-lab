@@ -48,6 +48,7 @@ ID      [A-Za-z_][A-Za-z_0-9]*
 "const"             { RETT(CONST) }
 "int"               { RETT(INT) }
 "float"             { RETT(FLOAT) }
+"tensor"            { RETT(TENSOR) }  // 张量扩展的关键字。
 "void"              { RETT(VOID) }
 "if"                { RETT(IF) }
 "else"              { RETT(ELSE) }
@@ -101,6 +102,7 @@ ID      [A-Za-z_][A-Za-z_0-9]*
 "+"                 { RETT(PLUS) }
 "-"                 { RETT(MINUS) }
 "*"                 { RETT(STAR) }
+"@"                 { RETT(MATMUL) }  // 和逐元素乘法 * 使用不同的 token。
 "/"                 { RETT(SLASH) }
 "%"                 { RETT(MOD) }
 "=="                { RETT(EQ) }

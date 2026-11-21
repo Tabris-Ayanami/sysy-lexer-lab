@@ -29,6 +29,34 @@ namespace FE::AST
     Type* llType    = nullptr;
     Type* floatType = nullptr;
 
+    namespace
+    {
+        // 与框架的 intType 一样，类型对象是共享的，节点只保存指针。
+        struct TensorType : Type
+        {
+            explicit TensorType(Type_t kind) : kind(kind) {}
+            Type_t kind;
+            std::string toString() const override { return kind == Type_t::INT ? "tensor int" : "tensor float"; }
+            Type_t getBaseType() const override { return kind; }
+            TypeGroup getTypeGroup() const override { return TypeGroup::TENSOR; }
+        };
+    }
+
+    Type* tensorType(Type* element)
+    {
+        static TensorType integers(Type_t::INT);
+        static TensorType floats(Type_t::FLOAT);
+        if (element == intType) return &integers;
+        return &floats;
+    }
+
+    bool isTensor(const Type* type) { return type->getTypeGroup() == TypeGroup::TENSOR; }
+    bool isScalar(const Type* type)
+    {
+        return type == intType || type == floatType || type == boolType || type == llType;
+    }
+    Type* elementType(const Type* type) { return TypeFactory::getBasicType(type->getBaseType()); }
+
     std::array<Type*, maxTypeIdx + 1>                        TypeFactory::baseTypes = {nullptr};
     std::map<TypeFactory::PtrBase_t, TypeFactory::PtrType_t> TypeFactory::ptrTypeMap;
 

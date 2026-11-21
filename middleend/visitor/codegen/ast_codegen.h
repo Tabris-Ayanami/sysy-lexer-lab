@@ -10,6 +10,7 @@
 #include <middleend/module/ir_module.h>
 #include <debug.h>
 #include <list>
+#include <functional>
 
 /*
  * Lab 3-2: 中间代码生成 (IR Generation)
@@ -100,6 +101,13 @@ namespace ME
         std::map<size_t, FE::AST::VarAttr>        reg2attr;
         std::map<size_t, bool>                    paramPtrTab;  // if the i-th param is a pointer or not
         std::map<FE::AST::LeftValExpr*, Operand*> lval2ptr;
+        Block* entryBlock = nullptr;
+        DataType returnType = DataType::VOID;
+        Operand* returnBuffer = nullptr;  // 张量结果写到调用者分配的缓冲区。
+        Operand* result = nullptr;        // 最近访问的表达式得到的值或张量地址。
+        Operand* firstLength = nullptr;   // 张量实际首维，普通标量不用。
+        std::map<size_t, Operand*> parameterLengths;
+        std::vector<std::pair<Block*, Block*>> loops;  // continue 和 break 的目标。
 
       public:
         ASTCodeGen(const std::map<FE::Sym::Entry*, FE::AST::VarAttr>& glbSymbols,
@@ -225,6 +233,26 @@ namespace ME
         AllocaInst* createAllocaInst(DataType t, size_t ptrReg, std::vector<int> dims);
 
         std::list<Instruction*> createTypeConvertInst(DataType from, DataType to, size_t srcReg);
+
+        Operand* evaluate(FE::AST::ExprNode& expr, Module* m);
+        Operand* address(FE::AST::LeftValExpr& expr, Module* m);
+        Operand* immediate(DataType type, const FE::AST::VarValue& value);
+        Operand* changeType(Operand* value, DataType from, DataType to);
+        Operand* read(DataType type, Operand* pointer);
+        Operand* offset(DataType type, Operand* pointer, Operand* index);
+        Operand* calculate(Operator op, DataType type, Operand* left, Operand* right);
+        Operand* scalarBinary(FE::AST::Operator op, DataType type, Operand* left, Operand* right);
+        void jump(Block* target);
+        void branch(Operand* test, Block* yes, Block* no);
+        bool terminated() const;
+        Operand* allocate(DataType type, const std::vector<int>& shape = {}, Operand* count = nullptr);
+        Operand* allocateTensor(DataType type, const std::vector<int>& shape, Operand* first);
+        Operand* elementCount(const std::vector<int>& shape, Operand* first);
+        void forEach(Operand* count, const std::function<void(Operand*)>& body);
+        void checkLength(Operand* expected, Operand* actual);
+        void copyTensor(DataType type, Operand* dest, Operand* source, Operand* count);
+        void tensorBinary(FE::AST::BinaryExpr& node, Module* m);
+        void shortCircuit(FE::AST::BinaryExpr& node, Module* m);
     };
 }  // namespace ME
 

@@ -5,7 +5,7 @@ namespace FE::AST
 {
     void ASTPrinter::visit(LeftValExpr& node, std::ostream* os)
     {
-        emitHeader(*os, std::string("LeftValueExpr ") + node.entry->getName());
+        emitNode(*os, std::string("LeftValueExpr ") + node.entry->getName(), node);
         if (!node.indices) return;
         size_t cnt = node.indices->size();
         for (size_t i = 0; i < cnt; ++i)
@@ -26,26 +26,26 @@ namespace FE::AST
             case Type_t::FLOAT: text += "float: " + std::to_string(static_cast<float>(node.literal.get())); break;
             default: text += "Undefined"; break;
         }
-        emitHeader(*os, text);
+        emitNode(*os, text, node);
     }
 
     void ASTPrinter::visit(UnaryExpr& node, std::ostream* os)
     {
-        emitHeader(*os, std::string("UnaryExpr ") + toString(node.op));
+        emitNode(*os, std::string("UnaryExpr ") + toString(node.op), node);
         if (!node.expr) return;
         withChild(true, [&]() { apply(*this, *node.expr, os); });
     }
 
     void ASTPrinter::visit(BinaryExpr& node, std::ostream* os)
     {
-        emitHeader(*os, std::string("BinaryExpr ") + toString(node.op));
+        emitNode(*os, std::string("BinaryExpr ") + toString(node.op), node);
         if (node.lhs) withChild(false, [&]() { apply(*this, *node.lhs, os); });
         if (node.rhs) withChild(true, [&]() { apply(*this, *node.rhs, os); });
     }
 
     void ASTPrinter::visit(CallExpr& node, std::ostream* os)
     {
-        emitHeader(*os, std::string("Call ") + node.func->getName());
+        emitNode(*os, std::string("Call ") + node.func->getName(), node);
         if (!node.args) return;
         size_t cnt = node.args->size();
         for (size_t i = 0; i < cnt; ++i)
@@ -62,7 +62,7 @@ namespace FE::AST
 
     void ASTPrinter::visit(CommaExpr& node, std::ostream* os)
     {
-        emitHeader(*os, "ExprList");
+        emitNode(*os, "ExprList", node);
         if (!node.exprs) return;
         size_t cnt = node.exprs->size();
         for (size_t i = 0; i < cnt; ++i)

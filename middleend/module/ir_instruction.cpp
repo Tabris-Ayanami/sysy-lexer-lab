@@ -1,6 +1,7 @@
 #include <middleend/module/ir_instruction.h>
 #include <debug.h>
 #include <numeric>
+#include <cmath>
 #include <sstream>
 
 namespace ME
@@ -44,7 +45,8 @@ namespace ME
     {
         std::stringstream ss;
         ss << res << " = alloca ";
-        if (dims.empty()) { ss << dt << getComment(); }
+        if (count) { ss << dt << ", i32 " << count << getComment(); }
+        else if (dims.empty()) { ss << dt << getComment(); }
         else
         {
             for (int dim : dims) ss << "[" << dim << " x ";
@@ -68,7 +70,7 @@ namespace ME
     }
 
     void initArrayGlb(
-        std::ostream& s, DataType type, const FE::AST::VarAttr& v, size_t dimDph, size_t beginPos, size_t endPos)
+        std::ostream& s, DataType type, const FE::AST::VarAttr& v, size_t dimDph, size_t beginPos)
     {
         if (dimDph == 0)
         {
@@ -84,7 +86,7 @@ namespace ME
                 if (initVal.type == FE::AST::floatType)
                 {
                     float fv = initVal.getFloat();
-                    if (fv != 0.0f) allZero = false;
+                    if (fv != 0.0f || std::signbit(fv)) allZero = false;
                 }
                 if (!allZero) break;
             }
@@ -97,7 +99,7 @@ namespace ME
             }
         }
 
-        if (beginPos == endPos)
+        if (dimDph == v.arrayDims.size())
         {
             switch (type)
             {
@@ -119,7 +121,7 @@ namespace ME
         for (int i = 0; i < v.arrayDims[dimDph]; ++i)
         {
             if (i != 0) s << ",";
-            initArrayGlb(s, type, v, dimDph + 1, beginPos + i * step, beginPos + (i + 1) * step - 1);
+            initArrayGlb(s, type, v, dimDph + 1, beginPos + i * step);
         }
 
         s << "]";
@@ -138,9 +140,7 @@ namespace ME
         }
         else
         {
-            size_t step = 1;
-            for (int dim : initList.arrayDims) step *= dim;
-            initArrayGlb(ss, dt, initList, 0, 0, step - 1);
+            initArrayGlb(ss, dt, initList, 0, 0);
         }
         ss << getComment();
         return ss.str();
