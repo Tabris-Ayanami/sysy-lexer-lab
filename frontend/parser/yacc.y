@@ -278,10 +278,11 @@ SIMPLE_STMT:
   | BREAK SEMICOLON { $$ = new BreakStmt(@1.begin.line, @1.begin.column); }
   | CONTINUE SEMICOLON { $$ = new ContinueStmt(@1.begin.line, @1.begin.column); }
   | RETURN SEMICOLON { $$ = new ReturnStmt(nullptr, @1.begin.line, @1.begin.column); }
-  | RETURN EXP SEMICOLON { $$ = new ReturnStmt(take($2), @1.begin.line, @1.begin.column); }
+  // COND 包含算术、比较和逻辑运算，例如 return a < b && b < c;。
+  | RETURN COND SEMICOLON { $$ = new ReturnStmt(take($2), @1.begin.line, @1.begin.column); }
     ;
 
-// 6. 表达式：普通 EXP 到加减层为止；条件 COND 还允许比较和逻辑运算。
+// 6. 表达式：EXP 的顶层到加减为止。COND 还允许比较和逻辑运算，也用于 return 和括号内。
 // 优先级由这些层级自然决定，不用 %left / %right 另外指定。
 EXP: ADD { $$ = take($1); } ;
 COND: LOR { $$ = take($1); } ;
@@ -340,11 +341,11 @@ UNARY_OP:
   | MINUS { $$ = Operator::SUB; }
   | NOT { $$ = Operator::NOT; }
     ;
-// 括号只改变结合顺序，不额外造一个“括号节点”。
+// 括号内可以写完整条件，例如 !(a > b)。直接沿用括号内的子树。
 PRIMARY:
     NUMBER { $$ = take($1); }
   | LVAL { $$ = take($1); }
-  | LPAREN EXP RPAREN { $$ = take($2); }
+  | LPAREN COND RPAREN { $$ = take($2); }
     ;
 // 数值直接使用 Lab1 扫描好的值；LL_CONST 用于暂存 2147483648 等较大的正数。
 NUMBER:
