@@ -1,0 +1,20 @@
+// Lab 4 独立功能回归用例。预期结果见同名 .out。
+int f(int n)
+{
+    int i = 0;
+    int s = 0;
+    while (i < n)
+    {
+        if (i % 2 == 0)
+            s = s + i;
+        else
+            s = s - 1;
+        i = i + 1;
+    }
+    return s;
+}
+int main()
+{
+    putint(f(getint()));
+    return 0;
+}

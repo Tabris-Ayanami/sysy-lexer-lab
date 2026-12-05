@@ -1,0 +1,326 @@
+[
+  {
+    "source": "tests_lab4/positive/alias_call.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.212
+  },
+  {
+    "source": "tests_lab4/positive/alias_call.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.208
+  },
+  {
+    "source": "tests_lab4/positive/array_init.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.209
+  },
+  {
+    "source": "tests_lab4/positive/array_init.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.205
+  },
+  {
+    "source": "tests_lab4/positive/constant_precision.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.209
+  },
+  {
+    "source": "tests_lab4/positive/constant_precision.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.209
+  },
+  {
+    "source": "tests_lab4/positive/cse_dominance.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.211
+  },
+  {
+    "source": "tests_lab4/positive/cse_dominance.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.209
+  },
+  {
+    "source": "tests_lab4/positive/dead_after_return.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.203
+  },
+  {
+    "source": "tests_lab4/positive/dead_after_return.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.198
+  },
+  {
+    "source": "tests_lab4/positive/licm.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.202
+  },
+  {
+    "source": "tests_lab4/positive/licm.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.197
+  },
+  {
+    "source": "tests_lab4/positive/phi_loop.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.207
+  },
+  {
+    "source": "tests_lab4/positive/phi_loop.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.202
+  },
+  {
+    "source": "tests_lab4/positive/sccp_branch.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.199
+  },
+  {
+    "source": "tests_lab4/positive/sccp_branch.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.202
+  },
+  {
+    "source": "tests_lab4/positive/short_circuit.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.234
+  },
+  {
+    "source": "tests_lab4/positive/short_circuit.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.229
+  },
+  {
+    "source": "tests_lab4/positive/tensor_dynamic_matrix.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.233
+  },
+  {
+    "source": "tests_lab4/positive/tensor_dynamic_matrix.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.228
+  },
+  {
+    "source": "tests_lab4/positive/tensor_float.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.244
+  },
+  {
+    "source": "tests_lab4/positive/tensor_float.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.241
+  },
+  {
+    "source": "tests_lab4/positive/tensor_matmul.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.243
+  },
+  {
+    "source": "tests_lab4/positive/tensor_matmul.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.241
+  },
+  {
+    "source": "tests_lab4/positive/tensor_ops.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.207
+  },
+  {
+    "source": "tests_lab4/positive/tensor_ops.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.197
+  },
+  {
+    "source": "tests_lab4/positive/tensor_parameter.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.198
+  },
+  {
+    "source": "tests_lab4/positive/tensor_parameter.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.196
+  },
+  {
+    "source": "tests_lab4/positive/tensor_return.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.208
+  },
+  {
+    "source": "tests_lab4/positive/tensor_return.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.202
+  },
+  {
+    "source": "tests_lab4/positive/tensor_return_branches.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.205
+  },
+  {
+    "source": "tests_lab4/positive/tensor_return_branches.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.195
+  },
+  {
+    "source": "tests_lab4/positive/zero_trip_div.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.21
+  },
+  {
+    "source": "tests_lab4/positive/zero_trip_div.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.207
+  },
+  {
+    "source": "tests_lab4/provided_tensor/111_tensor_comprehensive.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.212
+  },
+  {
+    "source": "tests_lab4/provided_tensor/111_tensor_comprehensive.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.263
+  }
+]

@@ -1,0 +1,7 @@
+// 应在语义检查阶段拒绝。
+int main()
+{
+    tensor int a[2] = {};
+    tensor int b[2] = a + 1.0;
+    return 0;
+}

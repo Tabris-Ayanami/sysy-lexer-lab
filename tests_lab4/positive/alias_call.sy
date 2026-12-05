@@ -1,0 +1,17 @@
+// Lab 4 独立功能回归用例。预期结果见同名 .out。
+int a[2];
+int edit(int x[])
+{
+    x[0] = 9;
+    return 0;
+}
+int main()
+{
+    a[0]  = 3;
+    int x = a[0];
+    edit(a);
+    int y = a[0];
+    a[1]  = x + y;
+    putarray(2, a);
+    return 0;
+}

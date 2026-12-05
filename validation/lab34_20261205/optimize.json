@@ -1,0 +1,200 @@
+[
+  {
+    "source": "testcase/optimize/adce/adce1.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.558
+  },
+  {
+    "source": "testcase/optimize/adce/adce1.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.479
+  },
+  {
+    "source": "testcase/optimize/adce/adce2.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.35
+  },
+  {
+    "source": "testcase/optimize/adce/adce2.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.209
+  },
+  {
+    "source": "testcase/optimize/basic_mem2reg/noloadstore.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.707
+  },
+  {
+    "source": "testcase/optimize/basic_mem2reg/noloadstore.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 1.422
+  },
+  {
+    "source": "testcase/optimize/basic_mem2reg/samebb.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.504
+  },
+  {
+    "source": "testcase/optimize/basic_mem2reg/samebb.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.471
+  },
+  {
+    "source": "testcase/optimize/eliUnreachablebb/blockafterret.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.231
+  },
+  {
+    "source": "testcase/optimize/eliUnreachablebb/blockafterret.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.224
+  },
+  {
+    "source": "testcase/optimize/eliUnreachablebb/instafterret.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.255
+  },
+  {
+    "source": "testcase/optimize/eliUnreachablebb/instafterret.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.224
+  },
+  {
+    "source": "testcase/optimize/mem2reg/complex_phi.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.221
+  },
+  {
+    "source": "testcase/optimize/mem2reg/complex_phi.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.238
+  },
+  {
+    "source": "testcase/optimize/scalar_cse/cse1.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.479
+  },
+  {
+    "source": "testcase/optimize/scalar_cse/cse1.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.255
+  },
+  {
+    "source": "testcase/optimize/scalar_licm/licm1.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.31
+  },
+  {
+    "source": "testcase/optimize/scalar_licm/licm1.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.314
+  },
+  {
+    "source": "testcase/optimize/sccp/sccp1.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.276
+  },
+  {
+    "source": "testcase/optimize/sccp/sccp1.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.284
+  },
+  {
+    "source": "testcase/optimize/sccp/sccp2.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.231
+  },
+  {
+    "source": "testcase/optimize/sccp/sccp2.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.215
+  }
+]

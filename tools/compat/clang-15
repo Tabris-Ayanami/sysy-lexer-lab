@@ -1,0 +1,3 @@
+#!/bin/sh
+# 教师脚本固定调用 clang-15。本机使用已安装的 clang 18；仅在显式设置 PATH 时启用。
+exec clang "$@"

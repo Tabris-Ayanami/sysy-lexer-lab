@@ -1,0 +1,6 @@
+// 应在语义检查阶段拒绝。
+int main()
+{
+    break;
+    return 0;
+}

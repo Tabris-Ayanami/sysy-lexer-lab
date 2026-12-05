@@ -1,0 +1,11 @@
+// 未知首维的形参参与矩阵乘法；隐藏长度参数用于检查 N 是否匹配。
+void multiply(tensor int a[][3], tensor int b[][2], tensor int out[][2]) { out = a @b; }
+int  main()
+{
+    tensor int a[2][3]   = {{1, 2, 3}, {4, 5, 6}};
+    tensor int b[3][2]   = {{7, 8}, {9, 10}, {11, 12}};
+    tensor int out[2][2] = {};
+    multiply(a, b, out);
+    putarray(4, out);
+    return 0;
+}

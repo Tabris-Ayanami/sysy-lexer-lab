@@ -1,0 +1,27 @@
+// Lab3 讲解样例：数组、循环、类型转换、短路和函数调用集中在一个小程序中。
+int add1(int x) {
+    return x + 1;
+}
+
+int main() {
+    // 展平结果为 1,2,0,3,0,0；省略位置补零。
+    int a[2][3] = {{1,2},{3}};
+    int i = 0;
+    int sum = 0;
+    // 取每一行的第一个元素，最终 sum = 1 + 3 = 4。
+    while (i < 2) {
+        sum = sum + a[i][0];
+        i = i + 1;
+    }
+    // int 转 float，再从 float 转回 int；向零截断后 y = 4。
+    float x = sum + 0.5;
+    int y = x;
+    // 第二个条件仅在第一个条件为真时执行。
+    if (x > 4.0 && sum == y) {
+        putint(add1(sum));
+    } else {
+        putint(0);
+    }
+    putch(10);
+    return 0;
+}

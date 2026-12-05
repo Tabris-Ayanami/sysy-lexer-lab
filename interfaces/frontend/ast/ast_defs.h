@@ -9,8 +9,7 @@
 
 #define AST_TYPEGROUP_DECL  \
     X(BASIC, basic type, 0) \
-    X(POINTER, pointer type, 1) \
-    X(TENSOR, tensor type, 2)
+    X(POINTER, pointer type, 1)
 
 #define AST_BASETYPE_DECL                                                           \
     X(UNK, unknown type, 0)                                                         \
@@ -38,8 +37,8 @@
     X(BITAND, &, 14)            \
     X(AND, &&, 15)              \
     X(OR, ||, 16)               \
-    X(ASSIGN, =, 17)             \
-    X(MATMUL, @, 18)
+    X(ASSIGN, =, 17) \
+    X(MATMUL, @, 18) /* 张量矩阵乘法，与普通逐元素乘法区分 */
 
 namespace FE::AST
 {
@@ -140,12 +139,6 @@ namespace FE::AST
     extern Type* intType;
     extern Type* llType;
     extern Type* floatType;
-
-    // 类型对象区分元素类型，实例的形状由语义检查填写。
-    Type* tensorType(Type* element);
-    bool isTensor(const Type* type);
-    bool isScalar(const Type* type);
-    Type* elementType(const Type* type);
 
     enum class Operator
     {
@@ -256,9 +249,6 @@ namespace FE::AST
     {
         Operator  op;
         ExprValue val;
-        std::vector<int> dims;          // 形参首维的 -1 表示长度由调用者传入。
-        std::vector<VarValue> elements; // 可以在编译期算出的张量元素。
-        std::string error;             // 该节点上的类型错误。
 
         NodeAttr(Operator o = Operator::UNK, const ExprValue& v = ExprValue()) : op(o), val(v) {}
     };

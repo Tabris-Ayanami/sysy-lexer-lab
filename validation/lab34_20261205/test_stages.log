@@ -1,0 +1,6 @@
+PASS phi_loop all 17 stages
+PASS sccp_branch all 17 stages
+PASS cse_dominance all 17 stages
+PASS licm all 17 stages
+PASS dead_after_return all 17 stages
+PASS tensor_matmul all 17 stages

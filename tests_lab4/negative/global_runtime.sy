@@ -1,0 +1,3 @@
+// 应在语义检查阶段拒绝。
+int a = getint();
+int main() { return 0; }

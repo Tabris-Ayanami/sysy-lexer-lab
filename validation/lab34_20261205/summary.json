@@ -1,0 +1,27 @@
+{
+  "functional": {
+    "passed": 400,
+    "total": 400
+  },
+  "optimize": {
+    "passed": 22,
+    "total": 22
+  },
+  "custom": {
+    "passed": 36,
+    "total": 36
+  },
+  "semant": {
+    "passed": 35,
+    "total": 35
+  },
+  "integration": {
+    "passed": 6,
+    "total": 6
+  },
+  "stage_irs": 102,
+  "teacher_optimization_programs": 5,
+  "teacher_structure_checks": 4,
+  "baseline": "af0fdfa6b1dc7aca5212561a8de4c9b38dfde61a",
+  "teacher_inputs_and_backend_unchanged": true
+}

@@ -1,0 +1,19 @@
+// 检查合并后的 for、continue、悬挂 else 与十六进制词素边界。
+int main() {
+    int sum = 0;
+    for (int i = 0; i < 5; i = i + 1) {
+        if (i == 1) continue;  // continue 应跳到步进语句，不能跳过 i 的增加。
+        sum = sum + i;        // 0 + 2 + 3 + 4 = 9。
+    }
+    int j = 0;
+    for (j = 0; j < 2; j = j + 1)
+        if (j == 0)
+            if (0) sum = 99;
+            else sum = sum + 1;  // else 只匹配最近的 if(0)。
+    int correct = sum == 10;      // 值上下文中的比较结果转换为 int。
+    if (!correct) return 1;
+    putint(sum); putch(10);
+    putint(0x1e+2); putch(10);    // 必须分成 0x1e、+、2，得到 32。
+    putint(0xCAFE-1); putch(10);  // 必须分成 0xCAFE、-、1，得到 51965。
+    return 0;
+}

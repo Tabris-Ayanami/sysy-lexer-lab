@@ -6,7 +6,7 @@ namespace FE::AST
     void ASTPrinter::visit(ExprStmt& node, std::ostream* os)
     {
 
-        emitNode(*os, std::string("ExprStmt line: ") + std::to_string(node.line_num), node);
+        emitHeader(*os, std::string("ExprStmt line: ") + std::to_string(node.line_num));
         if (!node.expr) return;
         withChild(true, [&]() { apply(*this, *node.expr, os); });
     }
@@ -14,7 +14,6 @@ namespace FE::AST
     void ASTPrinter::visit(FuncDeclStmt& node, std::ostream* os)
     {
         std::string sig = std::string("FuncDecl ") + node.entry->getName() + "(";
-        bool hasDimensionExpression = false;
         if (node.params && !node.params->empty())
         {
             bool first = true;
@@ -33,6 +32,8 @@ namespace FE::AST
                     for (size_t j = 0; j < p->dims->size(); ++j)
                     {
                         ExprNode* dimExpr = (*p->dims)[j];
+                        // 维度可能是 WIDTH 或 2+3，不能把所有表达式强转为字面量。
+                        // 保留远程 Lab2 的安全判断；普通 AST 不强行求值常量表达式。
                         auto* lit = dynamic_cast<LiteralExpr*>(dimExpr);
                         if (lit && lit->literal.type == intType)
                         {
@@ -40,10 +41,7 @@ namespace FE::AST
                             paramStr += v < 0 ? "[]" : "[" + std::to_string(v) + "]";
                         }
                         else
-                        {
                             paramStr += "[expr]";
-                            hasDimensionExpression = true;
-                        }
                     }
                 }
 
@@ -54,26 +52,15 @@ namespace FE::AST
         sig += node.retType->toString();
         sig += ", line: ";
         sig += std::to_string(node.line_num);
-        emitNode(*os, sig, node);
+        emitHeader(*os, sig);
 
-        // Dimensions are arbitrary expression nodes before Lab3 constant
-        // evaluation. Print their real subtrees; never downcast them blindly.
-        // Preserve the framework's compact format for literal-only parameters.
-        if (hasDimensionExpression || (showTypes && node.params && !node.params->empty()))
-        {
-            withChild(node.body == nullptr, [&]() {
-                emitHeader(*os, "Parameters:");
-                for (size_t i = 0; i < node.params->size(); ++i)
-                    withChild(i + 1 == node.params->size(), [&]() { apply(*this, *(*node.params)[i], os); });
-            });
-        }
         if (node.body) withChild(true, [&]() { apply(*this, *node.body, os); });
     }
 
     void ASTPrinter::visit(VarDeclStmt& node, std::ostream* os)
     {
 
-        emitNode(*os, "VarDeclStmt", node);
+        emitHeader(*os, "VarDeclStmt");
         if (!node.decl) return;
         withChild(true, [&]() { apply(*this, *node.decl, os); });
     }
@@ -81,7 +68,7 @@ namespace FE::AST
     void ASTPrinter::visit(BlockStmt& node, std::ostream* os)
     {
 
-        emitNode(*os, std::string("BlockStmt, line: ") + std::to_string(node.line_num), node);
+        emitHeader(*os, std::string("BlockStmt, line: ") + std::to_string(node.line_num));
         if (!node.stmts) return;
         size_t cnt = node.stmts->size();
         for (size_t i = 0; i < cnt; ++i)
@@ -95,7 +82,7 @@ namespace FE::AST
     void ASTPrinter::visit(ReturnStmt& node, std::ostream* os)
     {
 
-        emitNode(*os, "ReturnStmt", node);
+        emitHeader(*os, "ReturnStmt");
         if (!node.retExpr) return;
         withChild(true, [&]() { apply(*this, *node.retExpr, os); });
     }
@@ -103,7 +90,7 @@ namespace FE::AST
     void ASTPrinter::visit(WhileStmt& node, std::ostream* os)
     {
 
-        emitNode(*os, "WhileStmt", node);
+        emitHeader(*os, "WhileStmt");
         if (node.cond)
         {
             withChild(false, [&]() {
@@ -123,7 +110,7 @@ namespace FE::AST
     void ASTPrinter::visit(IfStmt& node, std::ostream* os)
     {
 
-        emitNode(*os, "IfStmt", node);
+        emitHeader(*os, "IfStmt");
         if (node.cond)
         {
             withChild(false, [&]() {
@@ -151,20 +138,20 @@ namespace FE::AST
     {
         (void)node;
 
-        emitNode(*os, "BreakStmt", node);
+        emitHeader(*os, "BreakStmt");
     }
 
     void ASTPrinter::visit(ContinueStmt& node, std::ostream* os)
     {
         (void)node;
 
-        emitNode(*os, "ContinueStmt", node);
+        emitHeader(*os, "ContinueStmt");
     }
 
     void ASTPrinter::visit(ForStmt& node, std::ostream* os)
     {
 
-        emitNode(*os, std::string("ForStmt, line: ") + std::to_string(node.line_num), node);
+        emitHeader(*os, std::string("ForStmt, line: ") + std::to_string(node.line_num));
 
         if (node.init)
         {

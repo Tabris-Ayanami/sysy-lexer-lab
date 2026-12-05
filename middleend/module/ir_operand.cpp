@@ -1,4 +1,5 @@
 #include <middleend/module/ir_operand.h>
+#include <cstring>
 
 namespace ME
 {
@@ -37,7 +38,8 @@ namespace ME
 
     ImmeF32Operand* OperandFactory::getImmeF32Operand(float value)
     {
-        int bits = FLOAT_TO_INT_BITS(value);
+        uint32_t bits;
+        std::memcpy(&bits, &value, sizeof(bits)); // 不用指针强转，避免违反严格别名规则。
         auto it = ImmeF32OperandMap.find(bits);
         if (it == ImmeF32OperandMap.end())
         {

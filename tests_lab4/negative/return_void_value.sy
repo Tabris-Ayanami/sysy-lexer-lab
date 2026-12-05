@@ -1,0 +1,3 @@
+// 应在语义检查阶段拒绝。
+void f() { return 3; }
+int  main() { return 0; }

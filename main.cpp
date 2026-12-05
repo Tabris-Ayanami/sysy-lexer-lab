@@ -1,10 +1,9 @@
+#include <middleend/visitor/codegen/checked_codegen.h>
+#include <middleend/pass/lab_optimizer.h>
 #include <frontend/parser/parser.h>
 #include <frontend/ast/ast.h>
 #include <frontend/ast/visitor/printer/ast_printer.h>
-#include <frontend/symbol/symbol_table.h>
-#include <frontend/ast/visitor/sementic_check/ast_checker.h>
 
-#include <middleend/visitor/codegen/ast_codegen.h>
 #include <middleend/visitor/printer/module_printer.h>
 #include <middleend/module/ir_module.h>
 #include <middleend/pass/unify_return.h>
@@ -59,7 +58,7 @@ int main(int argc, char** argv)
     {
         string arg = argv[i];
 
-        if (arg == "-lexer" || arg == "-parser" || arg == "-semant" || arg == "-llvm" || arg == "-S") { step = arg; }
+        if (arg == "-lexer" || arg == "-parser" || arg == "-llvm" || arg == "-semant" || arg == "-S") { step = arg; }
         else if (arg == "-o")
         {
             if (i + 1 < argc)
@@ -194,7 +193,7 @@ int main(int argc, char** argv)
          * Lab 2: 语法分析 (Syntax Analysis)
          *
          * 本实验的目标是实现语法分析器，将 Token 序列转换为抽象语法树 (AST)。
-         * 语法规则可以参考 SysY2022 语言定义，或自行设计。
+         * 语法规则可以参考 `doc/SysY2022语言定义-V1.pdf`，或自行设计。
          * 所实现的语法规则应当可以覆盖 SysY 语言的语法结构。
          *
          * 主要任务:
@@ -237,105 +236,31 @@ int main(int argc, char** argv)
             goto cleanup_ast;
         }
 
-        /*
-         * Lab 3-1: 语义分析
-         *
-         * 本阶段需要实现语义分析器，遍历 AST 并检查源程序的静态语义正确性。
-         * 你的编译器需要能识别并报告以下错误：
-         * - 变量/函数重定义、变量未定义
-         * - 全局变量的运行期初始化
-         * - 非法的数组维度/下标/初始化
-         * - 函数调用参数不匹配
-         * - 非法赋值、非法返回值
-         * - `main` 函数未定义
-         * - 循环外的 `break`/`continue`
-         * - 非法的操作数类型 (如对浮点数取模)
-         *
-         * 主要任务:
-         * 1. 实现符号表:
-         *    - 符号表用于在作用域中管理符号定义。接口位于 `interfaces/frontend/symbol/isymbol_table.h`。
-         *    - 你需要实现 `frontend/symbol/symbol_table.h`中的 `enterScope`, `exitScope`, `addSymbol`, `getSymbol`
-         * 等方法。
-         *
-         * 2. 实现语义检查器:
-         *    - 实现符号表后，你需要通过访问 AST 来执行检查。
-         *    - 框架提供了 `frontend/ast/visitor/sementic_check/ast_checker.h` 中的 `ASTChecker` 访问者。
-         *    - 你需要填充各个 `visit` 方法的逻辑，利用符号表来发现并记录语义错误。
-         *
-         * 提示:
-         * - 你可能最开始并不理解这一部分的 "实现语义检查器"
-         * 具体要做哪些工作。简单来说就是，检查是否存在上述的语义错误，以及
-         * 维护符号属性，如变量的类型、函数的参数等以供后续的 IR 生成使用。
-         * 因此框架中保留了较为简单的几个 `visit` 方法的实现作为示例，你可以参考它们来实现其他节点的检查逻辑。
-         */
-        FE::AST::ASTChecker checker;
-        bool                accept = apply(checker, *ast);
-        if (step == "-semant")
+        // Lab 3/4：复用原 AST 和 ME IR，统一使用带检查的生成器，避免重复维护两套语义规则。
+        // 任何语义错误都会在打印 IR 之前退出；-O0 与 -O1 共用同一前端。
+        ME::Module m;
+        try
         {
-            // 打印检查后的树。即使有错误，也可以看到其他子树上的类型信息。
-            FE::AST::ASTPrinter printer(true);
-            std::ostream* osPtr = outStream;
-            apply(printer, *ast, osPtr);
+            Lab::CheckedCodeGen generator(m);
+            generator.run(*static_cast<FE::AST::Root*>(ast));
+            if (step != "-semant" && optimizeLevel > 0) Lab::optimize(m);
         }
-        if (!accept)
+        catch (const std::exception& error)
         {
-            cerr << "Semantic check failed with " << checker.errors.size() << " errors." << endl;
-            for (const auto& err : checker.errors) cerr << "Error: " << err << endl;
+            cerr << "Semantic/IR error: " << error.what() << endl;
             ret = 1;
             goto cleanup_ast;
         }
-        if (step == "-semant") goto cleanup_ast;
 
-        /*
-         * Lab 3-2: 中间代码生成 (IR Generation)
-         *
-         * 目标:
-         * - 将 AST 翻译为中间表示 (IR)。实现一个 AST 访问者, 将声明/表达式/语句映射为 IR
-         * Module/Function/Block/Instruction。
-         *
-         * 主要任务:
-         * - 在 middleend/visitor/codegen/ 中补全 ASTCodeGen 的各个 visit 接口
-         * - 函数: 生成函数定义与基本块; 处理参数映射与返回; 维护循环起止标签
-         * - 变量: 局部变量分配 (alloca/store); 全局变量定义与初值; 数组寻址 (GEP)
-         * - 表达式: 字面量/一元/二元运算; 短路逻辑; 必要的类型转换
-         * - 控制流: if/while/for/break/continue 的基本块拼接与条件/无条件分支
-         * - 调用: 库函数声明与函数调用
-         *
-         * 相关文件:
-         * - middleend/visitor/codegen/ast_codegen.{h,cpp}
-         * - middleend/visitor/codegen/expr_codegen.cpp
-         * - middleend/visitor/codegen/stmt_codegen.cpp
-         * - middleend/visitor/codegen/decl_codegen.cpp
-         * - middleend/visitor/codegen/type_convert.cpp (类型转换与算符实现)
-         * - middleend/module/ir_module.{h,cpp} (IR 数据结构)
-         * - middleend/visitor/printer/module_printer.{h,cpp} (IR 打印)
-         *
-         * 提示:
-         * - 可先实现字面量、简单算术与顺序语句, 再逐步支持数组与控制流
-         * - 通过 -llvm 输出验证 IR 是否符合预期
-         */
-        ME::ASTCodeGen codegen(checker.getGlbSymbols(), checker.getFuncDecls());
-        ME::Module     m;
-
-        apply(codegen, *ast, &m);
-
-        if (optimizeLevel > 0)
+        // 保留仓库原有 -semant 命令：复用同一检查流程，成功后只输出 AST。
+        // 此处不再调用旧检查器，也不打印 IR；AST 展示不附加旧版类型注记。
+        if (step == "-semant")
         {
-            /*
-             * Lab 4: 中间代码优化
-             *
-             * 选做此部分的同学需至少完成完整形式的 mem2reg 以及可消除不可达块/无用语句的死代码消除
-             * 完成必要优化后，可继续实现下面的优化：
-             * - 稀疏条件常量传播（需实现跨访存的传播）
-             * - 标量运算的循环不变量外提
-             * - 标量运算的公共子表达式消除
-             * - 函数内联
-             * - 激进死代码消除（基于控制依赖图，需删除死循环）
-             * - 难度不低于上述 pass 的其它优化
-             */
-            // 下面这个 pass 可以作为参考，主要是示范如何通过cache获取分析pass的结果
-            ME::UnifyReturnPass unifyReturnPass;
-            unifyReturnPass.runOnModule(m);
+            FE::AST::ASTPrinter printer;
+            std::ostream* osPtr = outStream;
+            apply(printer, *ast, osPtr);
+            ret = 0;
+            goto cleanup_ast;
         }
 
         if (step == "-llvm")

@@ -3,12 +3,14 @@ SRC_DIR := frontend middleend backend interfaces utils
 OBJ_DIR := obj
 BIN_DIR := bin
 
-CXX ?= clang++
+# 明确使用已验证的 Clang；命令行 make CXX=... 仍可覆盖。
+CXX = clang++
 INCLUDES = $(addprefix -I, $(INC_DIR))
 CXX_STANDARD = -std=c++17
 DBGFLAGS = -g
 WERROR_FLAGS := -Wall -Wextra -Wpedantic -Werror
-WARN_IGNORE := -Wno-unused-parameter
+# 框架 Lab 5 后端保留未使用成员；本实验只检查前端/IR 优化流水线。
+WARN_IGNORE := -Wno-unused-parameter -Wno-unused-private-field
 CUSTOM_FLAGS := -DLOCAL_TEST
 CXXFLAGS = -O2 -MMD -MP $(CXX_STANDARD) $(INCLUDES) $(WERROR_FLAGS) $(DBGFLAGS) $(WARN_IGNORE) $(CUSTOM_FLAGS)
 
@@ -63,12 +65,15 @@ $(OBJ_DIR)/%.o: %.cpp | $(OBJ_DIR)
 
 $(GEN_OBJECTS): $(LEXER_FILES)
 
-# A clean parallel build has no .d files yet. Every source including parser.h
-# must wait for Bison/Flex output before compilation can start.
+# 保留原仓库的并行构建依赖：首次编译时，先生成头文件再编译引用它的源码。
 $(OBJECTS) $(MAIN_OBJ): | $(LEXER_FILES)
+
+# Bison 生成的计数器不由本项目直接使用；仅对生成文件关闭这一条告警。
+$(GEN_OBJECTS): CXXFLAGS += -Wno-unused-but-set-variable
 
 -include $(ALL_OBJECTS:.o=.d)
 
+# 三个文件由同一次 Bison 调用生成，使用分组目标避免并行执行相同命令。
 $(BISON_H) $(BISON_C) $(LOC_H) &: $(BISON_SRC)
 	@bison -Wall -Werror -d --language=c++ --defines=$(BISON_H) -o $(BISON_C) $(BISON_SRC)
 	@if command -v clang-format >/dev/null 2>&1; then clang-format -i $(BISON_H) $(BISON_C) $(LOC_H); fi

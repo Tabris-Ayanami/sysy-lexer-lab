@@ -1,0 +1,40 @@
+[
+  {
+    "source": "tests_lab3_demo/for_compat.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.162
+  },
+  {
+    "source": "tests_lab3_demo/for_compat.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.177
+  },
+  {
+    "source": "local_tests/lab3_demo.sy",
+    "level": 0,
+    "status": "PASS"
+  },
+  {
+    "source": "local_tests/lab3_demo.sy",
+    "level": 1,
+    "status": "PASS"
+  },
+  {
+    "source": "local_tests/lab3_demo.sy",
+    "mode": "semant",
+    "status": "PASS"
+  },
+  {
+    "source": "local_tests/lab3_type_error.sy",
+    "mode": "semant",
+    "status": "PASS"
+  }
+]

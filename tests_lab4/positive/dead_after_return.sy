@@ -1,0 +1,12 @@
+// Lab 4 独立功能回归用例。预期结果见同名 .out。
+int f(int n)
+{
+    return n + 1;
+    putint(999);
+    while (1) { putint(n); }
+}
+int main()
+{
+    putint(f(4));
+    return 0;
+}

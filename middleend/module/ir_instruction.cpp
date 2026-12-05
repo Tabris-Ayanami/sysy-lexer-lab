@@ -1,7 +1,6 @@
 #include <middleend/module/ir_instruction.h>
 #include <debug.h>
 #include <numeric>
-#include <cmath>
 #include <sstream>
 
 namespace ME
@@ -45,7 +44,7 @@ namespace ME
     {
         std::stringstream ss;
         ss << res << " = alloca ";
-        if (count) { ss << dt << ", i32 " << count << getComment(); }
+        if (count) { ss << dt << ", i32 " << count; }
         else if (dims.empty()) { ss << dt << getComment(); }
         else
         {
@@ -70,7 +69,7 @@ namespace ME
     }
 
     void initArrayGlb(
-        std::ostream& s, DataType type, const FE::AST::VarAttr& v, size_t dimDph, size_t beginPos)
+        std::ostream& s, DataType type, const FE::AST::VarAttr& v, size_t dimDph, size_t beginPos, size_t endPos)
     {
         if (dimDph == 0)
         {
@@ -86,7 +85,7 @@ namespace ME
                 if (initVal.type == FE::AST::floatType)
                 {
                     float fv = initVal.getFloat();
-                    if (fv != 0.0f || std::signbit(fv)) allZero = false;
+                    if (fv != 0.0f) allZero = false;
                 }
                 if (!allZero) break;
             }
@@ -99,7 +98,7 @@ namespace ME
             }
         }
 
-        if (dimDph == v.arrayDims.size())
+        if (beginPos == endPos)
         {
             switch (type)
             {
@@ -121,7 +120,7 @@ namespace ME
         for (int i = 0; i < v.arrayDims[dimDph]; ++i)
         {
             if (i != 0) s << ",";
-            initArrayGlb(s, type, v, dimDph + 1, beginPos + i * step);
+            initArrayGlb(s, type, v, dimDph + 1, beginPos + i * step, beginPos + (i + 1) * step - 1);
         }
 
         s << "]";
@@ -140,7 +139,9 @@ namespace ME
         }
         else
         {
-            initArrayGlb(ss, dt, initList, 0, 0);
+            size_t step = 1;
+            for (int dim : initList.arrayDims) step *= dim;
+            initArrayGlb(ss, dt, initList, 0, 0, step - 1);
         }
         ss << getComment();
         return ss.str();

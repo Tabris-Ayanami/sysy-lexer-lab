@@ -1,0 +1,177 @@
+[
+  {
+    "source": "testcase/semant/div_zero1.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 9: integer division by constant zero\n"
+  },
+  {
+    "source": "testcase/semant/div_zero2.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 8: integer division by constant zero\n"
+  },
+  {
+    "source": "testcase/semant/invalid_expr1.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 4: expected a numeric scalar\n"
+  },
+  {
+    "source": "testcase/semant/invalid_expr2.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 4: expected a numeric scalar\n"
+  },
+  {
+    "source": "testcase/semant/invalid_expr3.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 5: expected a numeric scalar\n"
+  },
+  {
+    "source": "testcase/semant/invalid_expr4.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 9: condition must be scalar\n"
+  },
+  {
+    "source": "testcase/semant/multi_def1.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 6: duplicate variable x\n"
+  },
+  {
+    "source": "testcase/semant/multi_def2.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 6: duplicate variable z\n"
+  },
+  {
+    "source": "testcase/semant/multi_def3.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 10: duplicate variable z2\n"
+  },
+  {
+    "source": "testcase/semant/undef1.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 3: undefined variable x\n"
+  },
+  {
+    "source": "testcase/semant/undef2.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 3: undefined function getc\n"
+  },
+  {
+    "source": "testcase/semant/undef3.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 6: undefined variable e\n"
+  },
+  {
+    "source": "testcase/semant/undef4.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 7: undefined variable z\n"
+  },
+  {
+    "source": "testcase/semant/unmatch_call1.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 3: expected a numeric scalar\n"
+  },
+  {
+    "source": "testcase/semant/unmatch_call2.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 4: argument count mismatch for putint\n"
+  },
+  {
+    "source": "testcase/semant/unmatch_call3.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 4: argument count mismatch for putint\n"
+  },
+  {
+    "source": "testcase/semant/unmatch_call4.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 3: argument count mismatch for putint\n"
+  },
+  {
+    "source": "testcase/semant/unmatch_call5.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 5: argument count mismatch for putch\n"
+  },
+  {
+    "source": "tests_lab4/negative/const_assignment.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 5: cannot assign to const variable\n"
+  },
+  {
+    "source": "tests_lab4/negative/global_runtime.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 2: initializer is not constant\n"
+  },
+  {
+    "source": "tests_lab4/negative/index_float.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 5: array index must be integer\n"
+  },
+  {
+    "source": "tests_lab4/negative/initializer_overflow.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 4: too many initializer elements\n"
+  },
+  {
+    "source": "tests_lab4/negative/invalid_dimension.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 5: dimension must be a constant integer\n"
+  },
+  {
+    "source": "tests_lab4/negative/loop_control.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 4: break/continue outside loop\n"
+  },
+  {
+    "source": "tests_lab4/negative/missing_main.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line -1: main is missing\n"
+  },
+  {
+    "source": "tests_lab4/negative/negative_dimension.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 4: dimension must be positive\n"
+  },
+  {
+    "source": "tests_lab4/negative/return_void_value.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 2: void function cannot return a value\n"
+  },
+  {
+    "source": "tests_lab4/negative/tensor_compare.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 5: comparison/logical operators do not accept tensors\n"
+  },
+  {
+    "source": "tests_lab4/negative/tensor_float_mod.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 5: tensor remainder requires int\n"
+  },
+  {
+    "source": "tests_lab4/negative/tensor_matmul_shape.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 6: tensor dimension mismatch\n"
+  },
+  {
+    "source": "tests_lab4/negative/tensor_mixed.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 5: tensor operands must have the same element type\n"
+  },
+  {
+    "source": "tests_lab4/negative/tensor_param_shape.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 6: array/tensor parameter shape mismatch\n"
+  },
+  {
+    "source": "tests_lab4/negative/tensor_partial_index.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 5: tensor indexing must specify all dimensions\n"
+  },
+  {
+    "source": "tests_lab4/negative/tensor_scalar_assign.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 5: tensor element type/rank mismatch\n"
+  },
+  {
+    "source": "tests_lab4/negative/tensor_shape.sy",
+    "status": "PASS",
+    "diagnostic": "Semantic/IR error: line 6: tensor dimension mismatch\n"
+  }
+]

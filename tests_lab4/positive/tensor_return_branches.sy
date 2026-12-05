@@ -1,0 +1,16 @@
+// 两条路径返回相同固定形状；结果必须存入调用者的缓冲区。
+tensor int choose(int n)
+{
+    tensor int a[2] = {1, 2};
+    tensor int b[2] = {3, 4};
+    if (n)
+        return a;
+    else
+        return b;
+}
+int main()
+{
+    tensor int x[2] = choose(0);
+    putarray(2, x);
+    return 0;
+}

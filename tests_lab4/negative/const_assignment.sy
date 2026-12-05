@@ -1,0 +1,7 @@
+// 应在语义检查阶段拒绝。
+int main()
+{
+    const int a = 3;
+    a           = 4;
+    return 0;
+}

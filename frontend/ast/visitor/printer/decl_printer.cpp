@@ -6,7 +6,7 @@ namespace FE::AST
     void ASTPrinter::visit(Initializer& node, std::ostream* os)
     {
 
-        emitNode(*os, "Initializer", node);
+        emitHeader(*os, "Initializer");
         if (!node.init_val) return;
         withChild(true, [&]() { apply(*this, *node.init_val, os); });
     }
@@ -14,7 +14,7 @@ namespace FE::AST
     void ASTPrinter::visit(InitializerList& node, std::ostream* os)
     {
 
-        emitNode(*os, "InitializerList", node);
+        emitHeader(*os, "InitializerList");
         if (!node.init_list) return;
         size_t cnt = node.init_list->size();
         for (size_t i = 0; i < cnt; ++i)
@@ -28,7 +28,7 @@ namespace FE::AST
     void ASTPrinter::visit(VarDeclarator& node, std::ostream* os)
     {
 
-        emitNode(*os, "VarDeclarator", node);
+        emitHeader(*os, "VarDeclarator");
         // Var:
         if (node.lval)
         {
@@ -51,7 +51,7 @@ namespace FE::AST
     {
 
         std::string head = "ParamDeclarator: " + node.type->toString() + " " + node.entry->getName();
-        emitNode(*os, head, node);
+        emitHeader(*os, head);
         if (!node.dims) return;
         size_t cnt = node.dims->size();
         for (size_t i = 0; i < cnt; ++i)
@@ -66,8 +66,7 @@ namespace FE::AST
     {
 
         std::string head = std::string("VarDeclaration, BaseType: ") + node.type->toString();
-        if (node.isConstDecl) head += ", const";
-        emitNode(*os, head, node);
+        emitHeader(*os, head);
         if (!node.decls) return;
         size_t cnt = node.decls->size();
         for (size_t i = 0; i < cnt; ++i)

@@ -1,0 +1,30 @@
+代码优化实验 AI 协作记录（2026-12-05）
+
+基线：C:\桌面\编译系统原理\parser_lab2。
+新工程：C:\桌面\编译系统原理\compiler_optimization_20261205。
+用户明确确认没有另一份 Lab 3 完成版，授权在旧工程副本中补齐前置功能。
+
+本次 AI 新增/修改：
+1. checked_codegen.h 与 checked_values/flow/expr/tensor.cpp：带语义检查的 IR 生成，含作用域、常量、数组、浮点、短路与张量。
+2. lab_optimizer.h 与 lab_ir_utils/mem2reg/sccp/redundancy.cpp：CFG、支配分析、mem2reg、SCCP、DCE、CSE、LICM、访存转发与阶段导出。
+3. lexer.l/yacc.y/ast_defs.h：tensor 与 @ 的语法入口。
+4. ir_instruction、ir_operand：动态 alloca、按位缓存浮点常量。
+5. main.cpp、Makefile、lib/runtime_state.c：接入流程、构建与运行库补齐。
+6. run_regression.py、run_demo.py、tests_lab4 与答辩手册、README：复验与解释。
+
+算法依据：用户提供的实验手册与课件中关于支配树/支配边界/SSA、SCCP、CSE、LICM 的要求。
+实现由本次 AI 协作生成，未复制其他学生完成版或在线优化器源码。
+原框架来源与旧实验记录见 README.md 和 AI_INTERACTION.md。
+Flex/Bison 输出的 lexer.cpp/yacc.cpp/yacc.h 等是自动生成文件。
+
+验证过程：
+- 先补前置功能，再实现优化，实际编译运行。
+- 修复了运行库计时变量缺定义、编译器告警兼容、大整数经 float 丢精度等实测问题。
+- 对教师用例和自编用例做优化前后比对，记录真实输出和退出码。
+- 每个优化阶段的 IR 都用 llvm-as 验证，Clang 以 -O0 编译执行。
+- 没有改教师样例、按文件名/输入输出特判或用 LLVM 自带优化代替本次算法。
+
+这是 AI 实际完成工作的记录，不是学生独立完成证明；姓名、学号、人工修改、实际分工与答辩理解应由用户如实补充。
+本文件不代替完整聊天记录。本地准备阶段未提交教学平台；后续 GitLab 整合按用户另行授权执行，具体以本仓库提交记录为准。没有虚构组员或改写原 Git 历史。
+
+仓库整合：保留远程 Lab1/Lab2 修复，接入本地 Lab3/Lab4，删除重复旧实现。所有新增适配及回归测试亦由 AI 辅助完成。

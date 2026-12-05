@@ -5,6 +5,7 @@
 #include <transfer.h>
 #include <debug.h>
 #include <string>
+#include <cstdint>
 #include <sstream>
 #include <map>
 
@@ -116,7 +117,8 @@ namespace ME
     {
       private:
         std::map<int, ImmeI32Operand*>        ImmeI32OperandMap;
-        std::map<int, ImmeF32Operand*>        ImmeF32OperandMap;  // 按位区分 +0.0 与 -0.0。
+        // 按 IEEE 位模式缓存，区分 +0/-0，并避免 NaN 破坏浮点键的排序关系。
+        std::map<uint32_t, ImmeF32Operand*>   ImmeF32OperandMap;
         std::map<size_t, RegOperand*>         RegOperandMap;
         std::map<size_t, LabelOperand*>       LabelOperandMap;
         std::map<std::string, GlobalOperand*> GlobalOperandMap;

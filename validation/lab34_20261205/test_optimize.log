@@ -1,0 +1,23 @@
+PASS O0 testcase/optimize/adce/adce1.sy
+PASS O1 testcase/optimize/adce/adce1.sy
+PASS O0 testcase/optimize/adce/adce2.sy
+PASS O1 testcase/optimize/adce/adce2.sy
+PASS O0 testcase/optimize/basic_mem2reg/noloadstore.sy
+PASS O1 testcase/optimize/basic_mem2reg/noloadstore.sy
+PASS O0 testcase/optimize/basic_mem2reg/samebb.sy
+PASS O1 testcase/optimize/basic_mem2reg/samebb.sy
+PASS O0 testcase/optimize/eliUnreachablebb/blockafterret.sy
+PASS O1 testcase/optimize/eliUnreachablebb/blockafterret.sy
+PASS O0 testcase/optimize/eliUnreachablebb/instafterret.sy
+PASS O1 testcase/optimize/eliUnreachablebb/instafterret.sy
+PASS O0 testcase/optimize/mem2reg/complex_phi.sy
+PASS O1 testcase/optimize/mem2reg/complex_phi.sy
+PASS O0 testcase/optimize/scalar_cse/cse1.sy
+PASS O1 testcase/optimize/scalar_cse/cse1.sy
+PASS O0 testcase/optimize/scalar_licm/licm1.sy
+PASS O1 testcase/optimize/scalar_licm/licm1.sy
+PASS O0 testcase/optimize/sccp/sccp1.sy
+PASS O1 testcase/optimize/sccp/sccp1.sy
+PASS O0 testcase/optimize/sccp/sccp2.sy
+PASS O1 testcase/optimize/sccp/sccp2.sy
+RESULT 22/22

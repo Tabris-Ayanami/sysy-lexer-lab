@@ -1,0 +1,15 @@
+// Lab 4 独立功能回归用例。预期结果见同名 .out。
+int g;
+int touch()
+{
+    g = g + 1;
+    return 1;
+}
+int main()
+{
+    g = 0;
+    if (0 && touch()) g = 99;
+    if (1 || touch()) putint(g);
+    if (touch() && touch()) putint(g);
+    return 0;
+}

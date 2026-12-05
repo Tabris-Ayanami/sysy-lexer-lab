@@ -1,0 +1,7 @@
+PASS for_compat 0
+PASS for_compat 1
+{'source': 'local_tests/lab3_demo.sy', 'level': 0, 'status': 'PASS'}
+{'source': 'local_tests/lab3_demo.sy', 'level': 1, 'status': 'PASS'}
+{'source': 'local_tests/lab3_demo.sy', 'mode': 'semant', 'status': 'PASS'}
+{'source': 'local_tests/lab3_type_error.sy', 'mode': 'semant', 'status': 'PASS'}
+RESULT 6 / 6

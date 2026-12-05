@@ -33,6 +33,7 @@
     #include <frontend/ast/stmt.h>
     #include <frontend/ast/expr.h>
     #include <frontend/ast/decl.h>
+    #include <middleend/visitor/codegen/checked_codegen.h>
     #include <frontend/symbol/symbol_entry.h>
 
     namespace FE
@@ -84,7 +85,7 @@
 %define api.token.prefix {TOKEN_}
 
 // 终结符：由 Lab1 返回，名称和数值类型全部沿用 Lab1。
-// FOR、STR_CONST 等 token 保留给词法分析模式，不表示本实验支持这些语法。
+// STR_CONST 等 token 保留给词法分析模式；FOR 是 Lab3 兼容扩展。
 %token <int> INT_CONST
 %token <long long> LL_CONST
 %token <float> FLOAT_CONST
@@ -109,7 +110,8 @@
 %nterm <FE::AST::ExprNode*> EXP COND LVAL PRIMARY NUMBER UNARY MUL ADD REL EQ_EXPR LAND LOR
 %nterm <std::vector<FE::AST::ExprNode*>*> DIMS ARGS
 %nterm <FE::AST::StmtNode*> TOP DECL FUNC_DEF BLOCK BLOCK_ITEM STMT
-%nterm <FE::AST::StmtNode*> MATCHED_STMT OPEN_STMT SIMPLE_STMT
+%nterm <FE::AST::StmtNode*> MATCHED_STMT OPEN_STMT SIMPLE_STMT FOR_INIT
+%nterm <FE::AST::ExprNode*> FOR_STEP
 %nterm <std::vector<FE::AST::StmtNode*>*> TOP_LIST BLOCK_ITEMS
 
 // 解析错误时，把栈里还没交给父节点的半成品删掉。
@@ -143,13 +145,13 @@ TOP: DECL { $$ = take($1); } | FUNC_DEF { $$ = take($1); } ;
 BTYPE:
     INT          { $$ = intType; }
   | FLOAT        { $$ = floatType; }
-  | TENSOR INT   { $$ = tensorType(intType); }  // 各维长度由声明或 return 决定。
-  | TENSOR FLOAT { $$ = tensorType(floatType); }
+  | TENSOR INT   { $$ = Lab::tensorType(false); }  // 各维长度由声明或 return 决定。
+  | TENSOR FLOAT { $$ = Lab::tensorType(true); }
     ;
 
 // 2. 声明：int a,b; 和 const int a=1,b=2; 分开处理。
 // const 的每一项都必须有初值，不能借用“允许无初值”的变量定义规则。
-// ConstExp 和 Exp 的文法同为加减表达式；是否真的为常量，留给语义分析。
+// 初值是否真为常量留给语义检查；const 的表达式必须能够在编译期求值。
 DECL:
     BTYPE VAR_DEFS SEMICOLON {
         $$ = new VarDeclStmt(new VarDeclaration($1, take($2), false, @1.begin.line, @1.begin.column),
@@ -251,6 +253,10 @@ MATCHED_STMT:
   | WHILE LPAREN COND RPAREN MATCHED_STMT {
         $$ = new WhileStmt(take($3), take($5), @1.begin.line, @1.begin.column);
     }
+  // for 与 while 使用相同的已配对/未配对分类，保证 else 仍匹配最近的 if。
+  | FOR LPAREN FOR_INIT COND SEMICOLON FOR_STEP RPAREN MATCHED_STMT {
+        $$ = new ForStmt(take($3), take($4), take($6), take($8), @1.begin.line, @1.begin.column);
+    }
     ;
 OPEN_STMT:
     IF LPAREN COND RPAREN STMT {
@@ -262,6 +268,21 @@ OPEN_STMT:
   | WHILE LPAREN COND RPAREN OPEN_STMT {
         $$ = new WhileStmt(take($3), take($5), @1.begin.line, @1.begin.column);
     }
+  // for 与 while 使用相同的已配对/未配对分类，保证 else 仍匹配最近的 if。
+  | FOR LPAREN FOR_INIT COND SEMICOLON FOR_STEP RPAREN OPEN_STMT {
+        $$ = new ForStmt(take($3), take($4), take($6), take($8), @1.begin.line, @1.begin.column);
+    }
+    ;
+
+// for 的初始化可以声明变量，也可以执行一次赋值；分号由 FOR_INIT 消耗。
+// 步进赋值只在这里作为表达式节点保存，普通赋值仍然只能作为语句使用。
+FOR_INIT:
+    DECL { $$ = take($1); }
+  | FOR_STEP SEMICOLON { $$ = new ExprStmt(take($1), @1.begin.line, @1.begin.column); }
+    ;
+FOR_STEP:
+    LVAL ASSIGN EXP { $$ = new BinaryExpr(Operator::ASSIGN, take($1), take($3), @1.begin.line, @1.begin.column); }
+  | EXP { $$ = take($1); }
     ;
 
 // 普通语句不含裸露的 if/while；花括号内的 if 已被块边界隔开。
@@ -282,9 +303,10 @@ SIMPLE_STMT:
   | RETURN COND SEMICOLON { $$ = new ReturnStmt(take($2), @1.begin.line, @1.begin.column); }
     ;
 
-// 6. 表达式：EXP 的顶层到加减为止。COND 还允许比较和逻辑运算，也用于 return 和括号内。
+// 6. 表达式：EXP 和 COND 均允许算术、比较与逻辑运算，优先级保持不变。
 // 优先级由这些层级自然决定，不用 %left / %right 另外指定。
-EXP: ADD { $$ = take($1); } ;
+// Lab3：值上下文也允许比较/逻辑运算；CheckedCodeGen 将 bool 转成目标类型。
+EXP: LOR { $$ = take($1); } ;
 COND: LOR { $$ = take($1); } ;
 // 从下往上：基本项 → 一元 → 乘除模 → 加减 → 关系 → 相等 → && → ||。
 // 同级使用左递归，所以 a-b-c 得到 (a-b)-c；一元递归则从右向左结合。

@@ -22,7 +22,6 @@ namespace FE::AST
     class ASTPrinter : public Printer_t
     {
       public:
-        explicit ASTPrinter(bool showTypes = false) : showTypes(showTypes) {}
         // Basic AST nodes
         void visit(Root& node, std::ostream* os) override;
 
@@ -54,15 +53,12 @@ namespace FE::AST
         void visit(ForStmt& node, std::ostream* os) override;
 
       private:
-        bool showTypes;
-        void emitNode(std::ostream& os, const std::string& text, const Node& node) const;
         void              emitPrefix(std::ostream& os) const;
         void              emitHeader(std::ostream& os, const std::string& text) const;
         void              pushLast(bool isLast);
         void              popLast();
         void              withChild(bool isLast, const std::function<void()>& fn);
         std::vector<bool> lastStack;
-        std::string       prefix;
     };
 }  // namespace FE::AST
 

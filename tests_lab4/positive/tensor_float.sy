@@ -1,0 +1,12 @@
+// Lab 4 独立功能回归用例。预期结果见同名 .out。
+int main()
+{
+    tensor float a[3] = {1.0, 2.0, 3.0};
+    tensor float b[3] = a * 2.0 + 1.0;
+    putint(b[0]);
+    putch(32);
+    putint(b[1]);
+    putch(32);
+    putint(b[2]);
+    return 0;
+}

@@ -1,0 +1,6 @@
+# Linux/WSL 构建脚本及源码统一使用 LF，Windows 克隆后也可直接运行。
+*.sh text eol=lf
+*.py text eol=lf
+*.l text eol=lf
+*.y text eol=lf
+Makefile text eol=lf

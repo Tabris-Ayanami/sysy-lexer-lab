@@ -21,3 +21,15 @@ frontend/parser/yacc.tab.c
 frontend/parser/yacc.tab.h
 evidence/
 tree.txt
+
+# Lab3/4 运行时生成的文件；标准答案 .out 不忽略。
+__pycache__/
+*.pyc
+build_verify/
+bin_verify/
+evidence_lab3/
+evidence_lab4/
+test_output/
+tmp.o
+tmp.bin
+tmp.ll

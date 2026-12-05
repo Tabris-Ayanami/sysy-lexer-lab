@@ -1,94 +1,64 @@
-# SysY 编译实验：类型检查与中间代码生成
+# SysY 编译实验：Lab3 与 Lab4
 
-本次实验以 GitLab 的 `62c1351` 为基线，在已有 Flex、Bison 和 [NKU-Compiler2025 教学框架](https://github.com/CentaureaHO/NKU-Compiler2025) 的 AST 上实现类型检查和 LLVM IR 生成。张量扩展按课程的《张量实现要求》实现。
+在原词法、语法实验上，使用 `Lab::CheckedCodeGen` 完成类型检查、LLVM IR 生成和张量扩展，使用 `Lab::optimize` 完成 IR 优化。新增实现有中文注释。
 
-仓库：[GitHub](https://github.com/Tabris-Ayanami/sysy-lexer-lab) · [GitLab](https://gitlab.eduxiji.net/2414006/principle)
+## 运行
 
-## 本次实验怎么运行
+在 Ubuntu/WSL 中进入仓库根目录。已验证环境为 Clang/LLVM 18、GNU Make、Flex、Bison、clang-format、Python 3。
 
-在 Ubuntu 或 WSL 中进入本工程目录。
+```bash
+make -j4
 
-```sh
-make -j8
-./bin/compiler -semant -o /tmp/lab3.ast.txt local_tests/lab3_demo.sy
-./bin/compiler -llvm -O0 -o /tmp/lab3.ll local_tests/lab3_demo.sy
-clang /tmp/lab3.ll lib/libsysy_x86.a -o /tmp/lab3-demo
-/tmp/lab3-demo
+# Lab3：基础、进阶、张量。默认 O0，不启用 Lab4 优化。
+python3 tools/check_live.py basic
+python3 tools/check_live.py advanced
+python3 tools/check_live.py tensor
+
+# 展示源码、生成的 IR、运行输出以及两项错误诊断。
+python3 tools/lab3_demo.py all
+
+# Lab4：对比 O0/O1，并查看逐阶段 IR。
+python3 run_regression.py --suite optimize
+python3 run_demo.py
+python3 tools/run_teacher_checks.py
 ```
 
-LLVM 14 需要给 `clang` 加 `-mllvm -opaque-pointers`，给 `llvm-as` 加 `-opaque-pointers`。例程应依次输出 `8`、`58 154`、`7`。用 `./bin/compiler -semant local_tests/lab3_type_error.sy` 可以看到一条矩阵形状错误及所在节点。原来的 `-parser` 仍然打印未经语义检查的树。
+单个程序：
 
-## 从哪里读代码
-
-1. [symbol_table.cpp](frontend/symbol/symbol_table.cpp) 每进入一层花括号就压入一张符号表，查找时从里往外找。再读 [expr_checker.cpp](frontend/ast/visitor/sementic_check/expr_checker.cpp)，看语义检查如何先访问左右子树，再为父节点确定类型。
-2. [stmt_codegen.cpp](middleend/visitor/codegen/stmt_codegen.cpp) 用条件块、循环体和结束块翻译 `while`。`break` 跳到结束块，`continue` 跳回条件块。两个目标保存在栈中，嵌套循环各用各的目标。
-3. [tensor_codegen.cpp](middleend/visitor/codegen/tensor_codegen.cpp) 把多维张量按行存放，逐元素运算使用一个循环，`@` 为每个输出元素累加一行与一列的乘积。`[]` 形参由调用者同时传入数据地址和首维长度。张量返回值写到调用者预先分配的缓冲区。
-
-## Lab1：词法功能
-
-| 类别 | 支持内容 |
-| --- | --- |
-| 类型关键字 | `int`、`float`、`void` |
-| 整数 | `0`、十进制 `123`、八进制 `012`、十六进制 `0xA` / `0Xff` |
-| 大整数 | 超过 `int` 正数范围时返回 `LL_CONST`，最大值为 `9223372036854775807`；再大则报错 |
-| 十进制浮点数 | 普通小数 `3.14`、缺整数部分 `.5`、缺小数部分 `5.`、科学计数法 `1e2` / `1.e-2` |
-| 十六进制浮点数 | 带 `p/P` 指数，如 `0x1p5`、`0X1.8P+1`、`0x.AP-3` |
-| 算术运算符 | `+ - * / %` |
-| 赋值与比较 | `=`、`< > <= >= == !=` |
-| 逻辑运算符 | `!`、`&&`、`\|\|` |
-| 注释 | `//` 单行注释；`/*` 到第一次出现的 `*/`，不支持嵌套 |
-| 标识符与其他关键字 | 标识符以字母或下划线开头；支持 `const if else while break continue return`，保留框架的 `for switch case goto do` |
-| 分隔符 | `; , ( ) [ ] { }` |
-| 字符串 | 识别双引号字符串，属性去掉外层引号，保留 `\n`、`\"` 等转义原文 |
-| 错误处理 | 非法字符、非法数字、溢出、未闭合注释或字符串等返回 `ERR_TOKEN`，程序以非零状态退出 |
-
-数字不支持 `u/L/f` 等类型后缀，正负号单独识别。浮点数保存为 `float`，极小数可能舍入为零。字符串不解码转义，不支持原始换行、相邻字符串拼接或字符常量。本次补充了 `tensor` 关键字和 `@` 运算符。
-
-## 运行方法
-
-环境：Ubuntu / WSL。依赖：C++17 编译器、GNU make 4.3+、Flex、Bison 3.2+；clang-format 可选。
-
-```sh
-make
-./bin/compiler -lexer -o sample.out testcase/lexer/simple.sy
-cat sample.out
-diff -u testcase/lexer/simple.lexer sample.out
+```bash
+./bin/compiler -semant -o /tmp/example.ast tests_lab3_demo/overview.sy
+./bin/compiler -llvm -O0 -o /tmp/example.ll tests_lab3_demo/overview.sy
+llvm-as /tmp/example.ll -o /dev/null
+clang -O0 /tmp/example.ll lib/sylib.c lib/runtime_state.c -o /tmp/example
+/tmp/example
 ```
 
-输入 `int a = 1;`，依次得到 `INT`、`IDENT`、`ASSIGN`、`INT_CONST`、`SEMICOLON`。输出为 `Token / Lexeme / Property / Line / Column` 五列，行从 1 开始，列从 0 开始。
+例程输出 `5`，退出码为 `0`。`-semant` 使用同一套语义检查，检查成功后输出普通 AST；不再输出旧检查器的类型注记。`-O1` 开启自研优化，目前 `-O2/-O3` 与 `-O1` 相同。
 
-## Lab2：语法分析与 AST
+## 代码入口
 
-文法在 [yacc.y](frontend/parser/yacc.y)，每组规则旁有中文说明。支持 int/float、常量和变量、多维数组、函数、条件、循环和返回语句。继续使用框架的 AST 节点和符号表接口。
+- `main.cpp`：解析参数，先构造 AST，再调用检查与生成器，最后按优化等级执行优化。
+- `middleend/visitor/codegen/checked_values.cpp`：作用域、查找、类型转换、常量求值和数组初始化。
+- `checked_expr.cpp`：表达式、数组地址、函数调用。
+- `checked_flow.cpp`：函数、声明、条件、循环、break/continue/return、短路求值。
+- `checked_tensor.cpp`：张量形状检查、广播、逐元素运算、矩阵乘法、参数与返回缓冲区。
+- `middleend/pass/lab_ir_utils.cpp`：CFG、支配关系、清理与优化流水线。
+- `lab_mem2reg.cpp`：简单/完整 mem2reg，插入 phi 并重命名。
+- `lab_sccp.cpp`：稀疏条件常量传播。
+- `lab_redundancy.cpp`：标量 CSE、保守访存转发、标量 LICM。
 
-```sh
-./bin/compiler -parser -o tree.txt local_tests/lab2_demo.sy
-cat tree.txt
-# 检查文法；正常情况下没有移进/归约或归约/归约冲突。
-cd frontend/parser
-bison -d -v -Wall -Wcounterexamples -Werror yacc.y
-```
+整合说明、删除清单和测试入口见 [Lab3/Lab4 说明](docs/LAB3_LAB4.md)。本次重新验证的摘要与日志在 `validation/lab34_20261205/`；再次运行产生的 IR、可执行文件和日志放在被 Git 忽略的 `evidence_lab3/`、`evidence_lab4/`。
 
-悬挂 else 用“已配对／未配对语句”两组规则处理。赋值仅作语句，普通表达式与条件表达式分开。
+## 保留的内容和边界
 
-## Lab1 实现思路
+原 Lab1 的数字切分修复、Lab2 的语法错误处理和 AST 所有权处理继续保留。`return` 与括号内比较仍支持；值上下文补充逻辑运算，并适配本地 Lab3 的 `for` 和张量类型。
 
-主要代码在 [lexer.l](frontend/parser/lexer.l)。Flex 按最长匹配选择规则，长度相同时选择靠前的规则，所以关键字写在标识符前、合法数字写在非法数字规则前。规则返回 Token 后，由 [parser.cpp](frontend/parser/parser.cpp) 转换属性，[main.cpp](main.cpp) 输出结果。
+Lab4 已实现 CFG 清理、普通 DCE、mem2reg、SCCP、CSE、LICM。普通 DCE 不是 ADCE；没有实现函数内联、向量化、并行化等其他选做项。LICM 只使用已有的合适前置块，不外提可能陷阱的运算。
 
-整数按进制逐位计算 `value = value * base + digit`，乘加前检查溢出；浮点数用 `strtof` 转换。多行注释使用独立的 `COMMENT` 状态。所有普通匹配都会更新位置，制表位为 4 列，CRLF 按一次换行处理。
+张量支持固定形状返回；无法静态推导形状的递归张量返回会报错。动态形状不匹配会 trap。已知整数除零会诊断，动态整数除零没有额外运行期保护。
 
-符号表设计：用“名字 → 条目”的哈希表保存词素，平均查找复杂度 O(1)，保留字直接由词法规则识别。后续用作用域栈管理多张表，查找时由内向外搜索。本次仅保留设计，标识符属性输出名字，完整作用域符号表留在后续框架中实现。
+本次实验输出 LLVM IR，使用 Clang 执行。Lab5 的 RISC-V/AArch64 后端沿用原仓库，尚未补齐。
 
-## 验证
+## 来源
 
-本次从零构建成功。框架 `test.py --stage llvm --opt 0` 的 Basic 和 Advanced 各通过 100 项，`testcase/semant` 的 18 项均报告了预期的语义错误。张量自测覆盖整数逐元素运算、浮点矩阵乘法、形参首维、固定形状返回和错误形状。课程例程在 `-O0` 与 `-O1` 下均得到相同输出。
-
-2026-10-26 完整构建成功，使用仓库外的验证脚本检查，词法测试 **45/45 通过**，包括 3 组框架样例，以及数字、运算符、字符串、注释、位置和错误输入。其中两项分别检查 450 个整数词素和 150 个十六进制浮点词素。框架样例和标准输出保留在 `testcase/lexer/`，可按上面的命令复验。
-
-本次还修复了 `0x1e+2`、`0xCAFE-1` 被整体当作非法数字的问题，保证整数和相邻加减号正确分开。
-
-2026-11-16：Lab2 通过 388 项语法检查，Lab1 词法回归通过 45 项；Bison 文法检查无冲突。验证脚本和日志保留在仓库外，官方测试输入与答案没有改动。
-
-## AI 协作与来源
-
-[AI 协作说明](AI_INTERACTION.md)保留 Lab1 的协作记录。Lab2 文法及对应修复为 AI 辅助实现，来源说明保留在代码注释中。项目基于 NKU-Compiler2025 教学框架继续完善，原框架代码和其中的来源注释予以保留。
+基于 [NKU-Compiler2025](https://github.com/CentaureaHO/NKU-Compiler2025) 教学框架和仓库已有 Lab1/Lab2。保留原来源注释及 [原协作记录](AI_INTERACTION.md)，本次新增代码、注释、测试与整合由 AI 辅助完成，见 [Lab3/Lab4 协作说明](AI_ASSISTANCE_LAB4.txt)。

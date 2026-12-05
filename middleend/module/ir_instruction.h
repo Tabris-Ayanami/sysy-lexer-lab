@@ -163,7 +163,7 @@ namespace ME
         DataType         dt;
         Operand*         res;
         std::vector<int> dims;
-        Operand* count = nullptr;  // 动态张量缓冲区的元素个数，普通数组使用 dims。
+        Operand* count = nullptr; // 动态张量临时缓冲区的元素数；静态 alloca 为空。
 
       public:
         AllocaInst(DataType t, Operand* r, std::vector<int> d = {}, const std::string& c = "")

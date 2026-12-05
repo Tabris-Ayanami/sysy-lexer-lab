@@ -1,0 +1,9 @@
+Correct Answer on testcase/optimize/basic_mem2reg/noloadstore.sy
+Optimize Test Passed on noloadstore.sy
+Correct Answer on testcase/optimize/basic_mem2reg/samebb.sy
+Optimize Test Passed on samebb.sy
+Correct Answer on testcase/optimize/mem2reg/complex_phi.sy
+Correct Answer on testcase/optimize/eliUnreachablebb/blockafterret.sy
+Optimize Test Passed on blockafterret.sy
+Correct Answer on testcase/optimize/eliUnreachablebb/instafterret.sy
+Optimize Test Passed on instafterret.sy

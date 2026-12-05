@@ -1,0 +1,3602 @@
+[
+  {
+    "source": "testcase/functional/Advanced/100_jump_game.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.228
+  },
+  {
+    "source": "testcase/functional/Advanced/100_jump_game.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.23
+  },
+  {
+    "source": "testcase/functional/Advanced/10_multiplication_puzzle.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.225
+  },
+  {
+    "source": "testcase/functional/Advanced/10_multiplication_puzzle.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.231
+  },
+  {
+    "source": "testcase/functional/Advanced/11_sort_test4.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.203
+  },
+  {
+    "source": "testcase/functional/Advanced/11_sort_test4.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.203
+  },
+  {
+    "source": "testcase/functional/Advanced/12_insert_order.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.212
+  },
+  {
+    "source": "testcase/functional/Advanced/12_insert_order.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.201
+  },
+  {
+    "source": "testcase/functional/Advanced/13_union_find.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.206
+  },
+  {
+    "source": "testcase/functional/Advanced/13_union_find.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.202
+  },
+  {
+    "source": "testcase/functional/Advanced/14_sort_test1.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.199
+  },
+  {
+    "source": "testcase/functional/Advanced/14_sort_test1.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.246
+  },
+  {
+    "source": "testcase/functional/Advanced/15_many_params2.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.277
+  },
+  {
+    "source": "testcase/functional/Advanced/15_many_params2.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.393
+  },
+  {
+    "source": "testcase/functional/Advanced/16_many_locals.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.247
+  },
+  {
+    "source": "testcase/functional/Advanced/16_many_locals.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.206
+  },
+  {
+    "source": "testcase/functional/Advanced/17_matrix_sub.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.223
+  },
+  {
+    "source": "testcase/functional/Advanced/17_matrix_sub.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.21
+  },
+  {
+    "source": "testcase/functional/Advanced/18_genealogical_tree.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.243
+  },
+  {
+    "source": "testcase/functional/Advanced/18_genealogical_tree.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.248
+  },
+  {
+    "source": "testcase/functional/Advanced/19_sort_test6.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.185
+  },
+  {
+    "source": "testcase/functional/Advanced/19_sort_test6.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.185
+  },
+  {
+    "source": "testcase/functional/Advanced/1_long_array2.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.299
+  },
+  {
+    "source": "testcase/functional/Advanced/1_long_array2.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.377
+  },
+  {
+    "source": "testcase/functional/Advanced/20_matrix_tran.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.172
+  },
+  {
+    "source": "testcase/functional/Advanced/20_matrix_tran.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.174
+  },
+  {
+    "source": "testcase/functional/Advanced/21_kmp.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.19
+  },
+  {
+    "source": "testcase/functional/Advanced/21_kmp.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.176
+  },
+  {
+    "source": "testcase/functional/Advanced/22_sort_test3.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.173
+  },
+  {
+    "source": "testcase/functional/Advanced/22_sort_test3.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.206
+  },
+  {
+    "source": "testcase/functional/Advanced/23_brainfk.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.221
+  },
+  {
+    "source": "testcase/functional/Advanced/23_brainfk.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.21
+  },
+  {
+    "source": "testcase/functional/Advanced/24_matrix_add.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.197
+  },
+  {
+    "source": "testcase/functional/Advanced/24_matrix_add.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.186
+  },
+  {
+    "source": "testcase/functional/Advanced/25_int_io.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.188
+  },
+  {
+    "source": "testcase/functional/Advanced/25_int_io.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.202
+  },
+  {
+    "source": "testcase/functional/Advanced/26_k_smallest.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.199
+  },
+  {
+    "source": "testcase/functional/Advanced/26_k_smallest.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.197
+  },
+  {
+    "source": "testcase/functional/Advanced/27_brainfk.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.189
+  },
+  {
+    "source": "testcase/functional/Advanced/27_brainfk.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.192
+  },
+  {
+    "source": "testcase/functional/Advanced/28_matrix_multiply.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.18
+  },
+  {
+    "source": "testcase/functional/Advanced/28_matrix_multiply.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.191
+  },
+  {
+    "source": "testcase/functional/Advanced/29_csememtest1.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.188
+  },
+  {
+    "source": "testcase/functional/Advanced/29_csememtest1.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.184
+  },
+  {
+    "source": "testcase/functional/Advanced/2_line_search.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.176
+  },
+  {
+    "source": "testcase/functional/Advanced/2_line_search.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.212
+  },
+  {
+    "source": "testcase/functional/Advanced/30_sort_test7.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.206
+  },
+  {
+    "source": "testcase/functional/Advanced/30_sort_test7.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.195
+  },
+  {
+    "source": "testcase/functional/Advanced/31_hidden_var.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.207
+  },
+  {
+    "source": "testcase/functional/Advanced/31_hidden_var.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.203
+  },
+  {
+    "source": "testcase/functional/Advanced/32_backpack.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.199
+  },
+  {
+    "source": "testcase/functional/Advanced/32_backpack.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.201
+  },
+  {
+    "source": "testcase/functional/Advanced/33_array_only.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.229
+  },
+  {
+    "source": "testcase/functional/Advanced/33_array_only.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.214
+  },
+  {
+    "source": "testcase/functional/Advanced/34_array_concat.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.2
+  },
+  {
+    "source": "testcase/functional/Advanced/34_array_concat.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.2
+  },
+  {
+    "source": "testcase/functional/Advanced/35_csememtest3.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.254
+  },
+  {
+    "source": "testcase/functional/Advanced/35_csememtest3.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.195
+  },
+  {
+    "source": "testcase/functional/Advanced/36_maximal_clique.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.198
+  },
+  {
+    "source": "testcase/functional/Advanced/36_maximal_clique.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.229
+  },
+  {
+    "source": "testcase/functional/Advanced/37_matrix_mul.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.241
+  },
+  {
+    "source": "testcase/functional/Advanced/37_matrix_mul.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.191
+  },
+  {
+    "source": "testcase/functional/Advanced/38_sort_test5.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.186
+  },
+  {
+    "source": "testcase/functional/Advanced/38_sort_test5.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.246
+  },
+  {
+    "source": "testcase/functional/Advanced/39_dijkstra.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.26
+  },
+  {
+    "source": "testcase/functional/Advanced/39_dijkstra.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.206
+  },
+  {
+    "source": "testcase/functional/Advanced/3_exgcd.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.201
+  },
+  {
+    "source": "testcase/functional/Advanced/3_exgcd.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.252
+  },
+  {
+    "source": "testcase/functional/Advanced/40_big_int_mul.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.199
+  },
+  {
+    "source": "testcase/functional/Advanced/40_big_int_mul.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.202
+  },
+  {
+    "source": "testcase/functional/Advanced/41_substr.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.196
+  },
+  {
+    "source": "testcase/functional/Advanced/41_substr.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.239
+  },
+  {
+    "source": "testcase/functional/Advanced/42_graph_coloring.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.189
+  },
+  {
+    "source": "testcase/functional/Advanced/42_graph_coloring.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.185
+  },
+  {
+    "source": "testcase/functional/Advanced/43_percolation.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.194
+  },
+  {
+    "source": "testcase/functional/Advanced/43_percolation.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.195
+  },
+  {
+    "source": "testcase/functional/Advanced/44_DSU.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.19
+  },
+  {
+    "source": "testcase/functional/Advanced/44_DSU.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.19
+  },
+  {
+    "source": "testcase/functional/Advanced/45_search.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.206
+  },
+  {
+    "source": "testcase/functional/Advanced/45_search.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.198
+  },
+  {
+    "source": "testcase/functional/Advanced/46_prim.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.2
+  },
+  {
+    "source": "testcase/functional/Advanced/46_prim.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.197
+  },
+  {
+    "source": "testcase/functional/Advanced/47_float.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.261
+  },
+  {
+    "source": "testcase/functional/Advanced/47_float.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.201
+  },
+  {
+    "source": "testcase/functional/Advanced/48_max_flow.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.198
+  },
+  {
+    "source": "testcase/functional/Advanced/48_max_flow.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.211
+  },
+  {
+    "source": "testcase/functional/Advanced/49_DP.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.273
+  },
+  {
+    "source": "testcase/functional/Advanced/49_DP.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.26
+  },
+  {
+    "source": "testcase/functional/Advanced/4_palindrome_number.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.206
+  },
+  {
+    "source": "testcase/functional/Advanced/4_palindrome_number.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.192
+  },
+  {
+    "source": "testcase/functional/Advanced/50_BST.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.264
+  },
+  {
+    "source": "testcase/functional/Advanced/50_BST.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.218
+  },
+  {
+    "source": "testcase/functional/Advanced/51_LCA.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.241
+  },
+  {
+    "source": "testcase/functional/Advanced/51_LCA.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.266
+  },
+  {
+    "source": "testcase/functional/Advanced/52_side_effect2.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.2
+  },
+  {
+    "source": "testcase/functional/Advanced/52_side_effect2.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.196
+  },
+  {
+    "source": "testcase/functional/Advanced/53_BFS.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.239
+  },
+  {
+    "source": "testcase/functional/Advanced/53_BFS.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.235
+  },
+  {
+    "source": "testcase/functional/Advanced/54_expr_eval.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.209
+  },
+  {
+    "source": "testcase/functional/Advanced/54_expr_eval.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.216
+  },
+  {
+    "source": "testcase/functional/Advanced/55_many_dimensions.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 5.853
+  },
+  {
+    "source": "testcase/functional/Advanced/55_many_dimensions.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 17.182
+  },
+  {
+    "source": "testcase/functional/Advanced/56_many_params.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.204
+  },
+  {
+    "source": "testcase/functional/Advanced/56_many_params.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.197
+  },
+  {
+    "source": "testcase/functional/Advanced/57_math.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.2
+  },
+  {
+    "source": "testcase/functional/Advanced/57_math.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.198
+  },
+  {
+    "source": "testcase/functional/Advanced/58_dct.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.19
+  },
+  {
+    "source": "testcase/functional/Advanced/58_dct.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.189
+  },
+  {
+    "source": "testcase/functional/Advanced/59_many_params.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.181
+  },
+  {
+    "source": "testcase/functional/Advanced/59_many_params.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.182
+  },
+  {
+    "source": "testcase/functional/Advanced/5_bin_search.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.189
+  },
+  {
+    "source": "testcase/functional/Advanced/5_bin_search.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.19
+  },
+  {
+    "source": "testcase/functional/Advanced/60_light2d.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.193
+  },
+  {
+    "source": "testcase/functional/Advanced/60_light2d.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.193
+  },
+  {
+    "source": "testcase/functional/Advanced/61_calculator.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.19
+  },
+  {
+    "source": "testcase/functional/Advanced/61_calculator.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.186
+  },
+  {
+    "source": "testcase/functional/Advanced/62_long_code.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.154
+  },
+  {
+    "source": "testcase/functional/Advanced/62_long_code.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.154
+  },
+  {
+    "source": "testcase/functional/Advanced/63_splay.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.17
+  },
+  {
+    "source": "testcase/functional/Advanced/63_splay.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.168
+  },
+  {
+    "source": "testcase/functional/Advanced/64_2048.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.145
+  },
+  {
+    "source": "testcase/functional/Advanced/64_2048.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.145
+  },
+  {
+    "source": "testcase/functional/Advanced/65_DFS.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.157
+  },
+  {
+    "source": "testcase/functional/Advanced/65_DFS.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.155
+  },
+  {
+    "source": "testcase/functional/Advanced/66_rotate.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.195
+  },
+  {
+    "source": "testcase/functional/Advanced/66_rotate.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.192
+  },
+  {
+    "source": "testcase/functional/Advanced/67_rotate.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.192
+  },
+  {
+    "source": "testcase/functional/Advanced/67_rotate.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.188
+  },
+  {
+    "source": "testcase/functional/Advanced/68_full_conn.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.163
+  },
+  {
+    "source": "testcase/functional/Advanced/68_full_conn.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.161
+  },
+  {
+    "source": "testcase/functional/Advanced/69_complex_array4.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.31
+  },
+  {
+    "source": "testcase/functional/Advanced/69_complex_array4.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.291
+  },
+  {
+    "source": "testcase/functional/Advanced/6_int_split.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.165
+  },
+  {
+    "source": "testcase/functional/Advanced/6_int_split.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.164
+  },
+  {
+    "source": "testcase/functional/Advanced/70_fp_params.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.184
+  },
+  {
+    "source": "testcase/functional/Advanced/70_fp_params.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.181
+  },
+  {
+    "source": "testcase/functional/Advanced/71_derich1.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.269
+  },
+  {
+    "source": "testcase/functional/Advanced/71_derich1.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.286
+  },
+  {
+    "source": "testcase/functional/Advanced/72_lisp1.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.183
+  },
+  {
+    "source": "testcase/functional/Advanced/72_lisp1.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.189
+  },
+  {
+    "source": "testcase/functional/Advanced/73_long_func.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.186
+  },
+  {
+    "source": "testcase/functional/Advanced/73_long_func.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.219
+  },
+  {
+    "source": "testcase/functional/Advanced/74_json.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 2.047
+  },
+  {
+    "source": "testcase/functional/Advanced/74_json.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 2.089
+  },
+  {
+    "source": "testcase/functional/Advanced/75_rbtree_in_segtree.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 2.342
+  },
+  {
+    "source": "testcase/functional/Advanced/75_rbtree_in_segtree.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 2.341
+  },
+  {
+    "source": "testcase/functional/Advanced/76_light2d.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.831
+  },
+  {
+    "source": "testcase/functional/Advanced/76_light2d.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.859
+  },
+  {
+    "source": "testcase/functional/Advanced/77_arr_defn3.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.229
+  },
+  {
+    "source": "testcase/functional/Advanced/77_arr_defn3.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.217
+  },
+  {
+    "source": "testcase/functional/Advanced/78_arr_defn4.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.218
+  },
+  {
+    "source": "testcase/functional/Advanced/78_arr_defn4.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.229
+  },
+  {
+    "source": "testcase/functional/Advanced/79_const_array_defn.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.225
+  },
+  {
+    "source": "testcase/functional/Advanced/79_const_array_defn.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.217
+  },
+  {
+    "source": "testcase/functional/Advanced/7_chaos_token.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.241
+  },
+  {
+    "source": "testcase/functional/Advanced/7_chaos_token.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.226
+  },
+  {
+    "source": "testcase/functional/Advanced/80_arr_expr_len.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.227
+  },
+  {
+    "source": "testcase/functional/Advanced/80_arr_expr_len.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.224
+  },
+  {
+    "source": "testcase/functional/Advanced/81_color.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.613
+  },
+  {
+    "source": "testcase/functional/Advanced/81_color.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.641
+  },
+  {
+    "source": "testcase/functional/Advanced/82_n_queens.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.244
+  },
+  {
+    "source": "testcase/functional/Advanced/82_n_queens.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.187
+  },
+  {
+    "source": "testcase/functional/Advanced/83_var_name.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.366
+  },
+  {
+    "source": "testcase/functional/Advanced/83_var_name.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.357
+  },
+  {
+    "source": "testcase/functional/Advanced/84_skip_spaces.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.224
+  },
+  {
+    "source": "testcase/functional/Advanced/84_skip_spaces.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.221
+  },
+  {
+    "source": "testcase/functional/Advanced/85_long_array.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.231
+  },
+  {
+    "source": "testcase/functional/Advanced/85_long_array.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.223
+  },
+  {
+    "source": "testcase/functional/Advanced/86_long_code2.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.421
+  },
+  {
+    "source": "testcase/functional/Advanced/86_long_code2.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.35
+  },
+  {
+    "source": "testcase/functional/Advanced/87_nested_calls.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.224
+  },
+  {
+    "source": "testcase/functional/Advanced/87_nested_calls.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.235
+  },
+  {
+    "source": "testcase/functional/Advanced/88_nested_loops.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.189
+  },
+  {
+    "source": "testcase/functional/Advanced/88_nested_loops.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.185
+  },
+  {
+    "source": "testcase/functional/Advanced/89_comment2.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.234
+  },
+  {
+    "source": "testcase/functional/Advanced/89_comment2.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.176
+  },
+  {
+    "source": "testcase/functional/Advanced/8_sort_test2.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.176
+  },
+  {
+    "source": "testcase/functional/Advanced/8_sort_test2.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.177
+  },
+  {
+    "source": "testcase/functional/Advanced/90_global_arr_init.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.181
+  },
+  {
+    "source": "testcase/functional/Advanced/90_global_arr_init.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.176
+  },
+  {
+    "source": "testcase/functional/Advanced/91_dp.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.192
+  },
+  {
+    "source": "testcase/functional/Advanced/91_dp.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.193
+  },
+  {
+    "source": "testcase/functional/Advanced/92_sort.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.266
+  },
+  {
+    "source": "testcase/functional/Advanced/92_sort.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.238
+  },
+  {
+    "source": "testcase/functional/Advanced/93_arr_defn4.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.211
+  },
+  {
+    "source": "testcase/functional/Advanced/93_arr_defn4.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.228
+  },
+  {
+    "source": "testcase/functional/Advanced/94_arr_expr_len.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.218
+  },
+  {
+    "source": "testcase/functional/Advanced/94_arr_expr_len.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.223
+  },
+  {
+    "source": "testcase/functional/Advanced/95_exchange_array.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.224
+  },
+  {
+    "source": "testcase/functional/Advanced/95_exchange_array.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.23
+  },
+  {
+    "source": "testcase/functional/Advanced/96_remove_duplicate_element.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.24
+  },
+  {
+    "source": "testcase/functional/Advanced/96_remove_duplicate_element.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.254
+  },
+  {
+    "source": "testcase/functional/Advanced/97_last_word_length.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.249
+  },
+  {
+    "source": "testcase/functional/Advanced/97_last_word_length.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.24
+  },
+  {
+    "source": "testcase/functional/Advanced/98_max_subsequence_sum.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.251
+  },
+  {
+    "source": "testcase/functional/Advanced/98_max_subsequence_sum.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.254
+  },
+  {
+    "source": "testcase/functional/Advanced/99_unique_path.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.238
+  },
+  {
+    "source": "testcase/functional/Advanced/99_unique_path.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.245
+  },
+  {
+    "source": "testcase/functional/Advanced/9_many_indirections.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.233
+  },
+  {
+    "source": "testcase/functional/Advanced/9_many_indirections.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.224
+  },
+  {
+    "source": "testcase/functional/Basic/100_long_line.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.344
+  },
+  {
+    "source": "testcase/functional/Basic/100_long_line.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.594
+  },
+  {
+    "source": "testcase/functional/Basic/10_reverse_output.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.224
+  },
+  {
+    "source": "testcase/functional/Basic/10_reverse_output.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.224
+  },
+  {
+    "source": "testcase/functional/Basic/11_assign_complex_expr.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.213
+  },
+  {
+    "source": "testcase/functional/Basic/11_assign_complex_expr.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.201
+  },
+  {
+    "source": "testcase/functional/Basic/12_scope.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.198
+  },
+  {
+    "source": "testcase/functional/Basic/12_scope.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.246
+  },
+  {
+    "source": "testcase/functional/Basic/13_if_complex_expr.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.19
+  },
+  {
+    "source": "testcase/functional/Basic/13_if_complex_expr.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.184
+  },
+  {
+    "source": "testcase/functional/Basic/14_short_circuit2.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.213
+  },
+  {
+    "source": "testcase/functional/Basic/14_short_circuit2.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.196
+  },
+  {
+    "source": "testcase/functional/Basic/15_short_circuit.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.198
+  },
+  {
+    "source": "testcase/functional/Basic/15_short_circuit.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.196
+  },
+  {
+    "source": "testcase/functional/Basic/16_while_if.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.188
+  },
+  {
+    "source": "testcase/functional/Basic/16_while_if.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.22
+  },
+  {
+    "source": "testcase/functional/Basic/17_nested_calls2.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.194
+  },
+  {
+    "source": "testcase/functional/Basic/17_nested_calls2.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.193
+  },
+  {
+    "source": "testcase/functional/Basic/18_enum.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.238
+  },
+  {
+    "source": "testcase/functional/Basic/18_enum.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.183
+  },
+  {
+    "source": "testcase/functional/Basic/19_hanoi.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.188
+  },
+  {
+    "source": "testcase/functional/Basic/19_hanoi.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.247
+  },
+  {
+    "source": "testcase/functional/Basic/1_bang.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.193
+  },
+  {
+    "source": "testcase/functional/Basic/1_bang.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.189
+  },
+  {
+    "source": "testcase/functional/Basic/20_complex_test1.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.255
+  },
+  {
+    "source": "testcase/functional/Basic/20_complex_test1.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.208
+  },
+  {
+    "source": "testcase/functional/Basic/21_short_circuit3.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.199
+  },
+  {
+    "source": "testcase/functional/Basic/21_short_circuit3.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.217
+  },
+  {
+    "source": "testcase/functional/Basic/22_scope4.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.217
+  },
+  {
+    "source": "testcase/functional/Basic/22_scope4.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.212
+  },
+  {
+    "source": "testcase/functional/Basic/23_complex_test2.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.212
+  },
+  {
+    "source": "testcase/functional/Basic/23_complex_test2.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.207
+  },
+  {
+    "source": "testcase/functional/Basic/24_many_params3.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.207
+  },
+  {
+    "source": "testcase/functional/Basic/24_many_params3.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.195
+  },
+  {
+    "source": "testcase/functional/Basic/25_many_globals.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.202
+  },
+  {
+    "source": "testcase/functional/Basic/25_many_globals.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.19
+  },
+  {
+    "source": "testcase/functional/Basic/26_multi_branch.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.242
+  },
+  {
+    "source": "testcase/functional/Basic/26_multi_branch.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.258
+  },
+  {
+    "source": "testcase/functional/Basic/27_licm1.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.297
+  },
+  {
+    "source": "testcase/functional/Basic/27_licm1.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.3
+  },
+  {
+    "source": "testcase/functional/Basic/28_main.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.225
+  },
+  {
+    "source": "testcase/functional/Basic/28_main.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.238
+  },
+  {
+    "source": "testcase/functional/Basic/29_var_defn2.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.259
+  },
+  {
+    "source": "testcase/functional/Basic/29_var_defn2.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.2
+  },
+  {
+    "source": "testcase/functional/Basic/2_mvn.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.197
+  },
+  {
+    "source": "testcase/functional/Basic/2_mvn.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.194
+  },
+  {
+    "source": "testcase/functional/Basic/30_var_defn3.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.191
+  },
+  {
+    "source": "testcase/functional/Basic/30_var_defn3.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.193
+  },
+  {
+    "source": "testcase/functional/Basic/31_const_var_defn2.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.189
+  },
+  {
+    "source": "testcase/functional/Basic/31_const_var_defn2.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.192
+  },
+  {
+    "source": "testcase/functional/Basic/32_const_var_defn3.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.189
+  },
+  {
+    "source": "testcase/functional/Basic/32_const_var_defn3.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.201
+  },
+  {
+    "source": "testcase/functional/Basic/33_func_defn.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.197
+  },
+  {
+    "source": "testcase/functional/Basic/33_func_defn.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.2
+  },
+  {
+    "source": "testcase/functional/Basic/34_var_defn_func.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.198
+  },
+  {
+    "source": "testcase/functional/Basic/34_var_defn_func.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.2
+  },
+  {
+    "source": "testcase/functional/Basic/35_add2.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.197
+  },
+  {
+    "source": "testcase/functional/Basic/35_add2.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.189
+  },
+  {
+    "source": "testcase/functional/Basic/36_addc.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.192
+  },
+  {
+    "source": "testcase/functional/Basic/36_addc.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.185
+  },
+  {
+    "source": "testcase/functional/Basic/37_sub2.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.199
+  },
+  {
+    "source": "testcase/functional/Basic/37_sub2.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.2
+  },
+  {
+    "source": "testcase/functional/Basic/38_subc.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.192
+  },
+  {
+    "source": "testcase/functional/Basic/38_subc.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.215
+  },
+  {
+    "source": "testcase/functional/Basic/39_mul.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.213
+  },
+  {
+    "source": "testcase/functional/Basic/39_mul.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.208
+  },
+  {
+    "source": "testcase/functional/Basic/3_unary_op.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.266
+  },
+  {
+    "source": "testcase/functional/Basic/3_unary_op.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.21
+  },
+  {
+    "source": "testcase/functional/Basic/40_mulc.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.204
+  },
+  {
+    "source": "testcase/functional/Basic/40_mulc.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.204
+  },
+  {
+    "source": "testcase/functional/Basic/41_div.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.255
+  },
+  {
+    "source": "testcase/functional/Basic/41_div.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.214
+  },
+  {
+    "source": "testcase/functional/Basic/42_divc.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.209
+  },
+  {
+    "source": "testcase/functional/Basic/42_divc.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.209
+  },
+  {
+    "source": "testcase/functional/Basic/43_mod.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.211
+  },
+  {
+    "source": "testcase/functional/Basic/43_mod.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.212
+  },
+  {
+    "source": "testcase/functional/Basic/44_rem.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.207
+  },
+  {
+    "source": "testcase/functional/Basic/44_rem.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.203
+  },
+  {
+    "source": "testcase/functional/Basic/45_if_test3.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.224
+  },
+  {
+    "source": "testcase/functional/Basic/45_if_test3.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.224
+  },
+  {
+    "source": "testcase/functional/Basic/46_if_test4.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.219
+  },
+  {
+    "source": "testcase/functional/Basic/46_if_test4.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.223
+  },
+  {
+    "source": "testcase/functional/Basic/47_if_test5.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.235
+  },
+  {
+    "source": "testcase/functional/Basic/47_if_test5.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.23
+  },
+  {
+    "source": "testcase/functional/Basic/48_while_test1.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.227
+  },
+  {
+    "source": "testcase/functional/Basic/48_while_test1.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.229
+  },
+  {
+    "source": "testcase/functional/Basic/49_while_test2.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.231
+  },
+  {
+    "source": "testcase/functional/Basic/49_while_test2.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.228
+  },
+  {
+    "source": "testcase/functional/Basic/4_accumulate.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.224
+  },
+  {
+    "source": "testcase/functional/Basic/4_accumulate.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.221
+  },
+  {
+    "source": "testcase/functional/Basic/50_while_test3.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.222
+  },
+  {
+    "source": "testcase/functional/Basic/50_while_test3.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.222
+  },
+  {
+    "source": "testcase/functional/Basic/51_break.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.224
+  },
+  {
+    "source": "testcase/functional/Basic/51_break.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.22
+  },
+  {
+    "source": "testcase/functional/Basic/52_continue.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.219
+  },
+  {
+    "source": "testcase/functional/Basic/52_continue.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.212
+  },
+  {
+    "source": "testcase/functional/Basic/53_while_if_test1.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.213
+  },
+  {
+    "source": "testcase/functional/Basic/53_while_if_test1.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.213
+  },
+  {
+    "source": "testcase/functional/Basic/54_while_if_test2.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.211
+  },
+  {
+    "source": "testcase/functional/Basic/54_while_if_test2.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.215
+  },
+  {
+    "source": "testcase/functional/Basic/55_while_if_test3.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.212
+  },
+  {
+    "source": "testcase/functional/Basic/55_while_if_test3.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.209
+  },
+  {
+    "source": "testcase/functional/Basic/56_op_priority1.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.21
+  },
+  {
+    "source": "testcase/functional/Basic/56_op_priority1.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.212
+  },
+  {
+    "source": "testcase/functional/Basic/57_op_priority2.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.206
+  },
+  {
+    "source": "testcase/functional/Basic/57_op_priority2.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.208
+  },
+  {
+    "source": "testcase/functional/Basic/58_op_priority3.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.24
+  },
+  {
+    "source": "testcase/functional/Basic/58_op_priority3.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.237
+  },
+  {
+    "source": "testcase/functional/Basic/59_op_priority4.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.247
+  },
+  {
+    "source": "testcase/functional/Basic/59_op_priority4.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.244
+  },
+  {
+    "source": "testcase/functional/Basic/5_exchange_value.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.215
+  },
+  {
+    "source": "testcase/functional/Basic/5_exchange_value.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.209
+  },
+  {
+    "source": "testcase/functional/Basic/60_op_priority5.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.196
+  },
+  {
+    "source": "testcase/functional/Basic/60_op_priority5.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.197
+  },
+  {
+    "source": "testcase/functional/Basic/61_empty_stmt.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.204
+  },
+  {
+    "source": "testcase/functional/Basic/61_empty_stmt.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.201
+  },
+  {
+    "source": "testcase/functional/Basic/62_logi_assign.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.21
+  },
+  {
+    "source": "testcase/functional/Basic/62_logi_assign.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.202
+  },
+  {
+    "source": "testcase/functional/Basic/63_comment1.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.198
+  },
+  {
+    "source": "testcase/functional/Basic/63_comment1.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.2
+  },
+  {
+    "source": "testcase/functional/Basic/64_hex_defn.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.197
+  },
+  {
+    "source": "testcase/functional/Basic/64_hex_defn.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.222
+  },
+  {
+    "source": "testcase/functional/Basic/65_hex_oct_add.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.204
+  },
+  {
+    "source": "testcase/functional/Basic/65_hex_oct_add.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.2
+  },
+  {
+    "source": "testcase/functional/Basic/66_scope2.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.197
+  },
+  {
+    "source": "testcase/functional/Basic/66_scope2.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.25
+  },
+  {
+    "source": "testcase/functional/Basic/67_side_effect.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.207
+  },
+  {
+    "source": "testcase/functional/Basic/67_side_effect.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.206
+  },
+  {
+    "source": "testcase/functional/Basic/68_many_locals2.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.213
+  },
+  {
+    "source": "testcase/functional/Basic/68_many_locals2.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.276
+  },
+  {
+    "source": "testcase/functional/Basic/69_register_alloc.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.198
+  },
+  {
+    "source": "testcase/functional/Basic/69_register_alloc.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.192
+  },
+  {
+    "source": "testcase/functional/Basic/6_unary_op2.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.233
+  },
+  {
+    "source": "testcase/functional/Basic/6_unary_op2.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.245
+  },
+  {
+    "source": "testcase/functional/Basic/70_multiple_returns.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.203
+  },
+  {
+    "source": "testcase/functional/Basic/70_multiple_returns.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.207
+  },
+  {
+    "source": "testcase/functional/Basic/71_ret_in_block.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.25
+  },
+  {
+    "source": "testcase/functional/Basic/71_ret_in_block.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.199
+  },
+  {
+    "source": "testcase/functional/Basic/72_branch.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.189
+  },
+  {
+    "source": "testcase/functional/Basic/72_branch.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.218
+  },
+  {
+    "source": "testcase/functional/Basic/73_break_continue.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.242
+  },
+  {
+    "source": "testcase/functional/Basic/73_break_continue.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.193
+  },
+  {
+    "source": "testcase/functional/Basic/74_param_name.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.181
+  },
+  {
+    "source": "testcase/functional/Basic/74_param_name.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.257
+  },
+  {
+    "source": "testcase/functional/Basic/75_func_name.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.245
+  },
+  {
+    "source": "testcase/functional/Basic/75_func_name.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.203
+  },
+  {
+    "source": "testcase/functional/Basic/76_scope3.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.204
+  },
+  {
+    "source": "testcase/functional/Basic/76_scope3.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.273
+  },
+  {
+    "source": "testcase/functional/Basic/77_scope5.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.267
+  },
+  {
+    "source": "testcase/functional/Basic/77_scope5.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.216
+  },
+  {
+    "source": "testcase/functional/Basic/78_many_params3.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.218
+  },
+  {
+    "source": "testcase/functional/Basic/78_many_params3.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.267
+  },
+  {
+    "source": "testcase/functional/Basic/79_multi_loop.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.237
+  },
+  {
+    "source": "testcase/functional/Basic/79_multi_loop.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.241
+  },
+  {
+    "source": "testcase/functional/Basic/7_multi.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.259
+  },
+  {
+    "source": "testcase/functional/Basic/7_multi.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.224
+  },
+  {
+    "source": "testcase/functional/Basic/80_int_literal.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.208
+  },
+  {
+    "source": "testcase/functional/Basic/80_int_literal.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.239
+  },
+  {
+    "source": "testcase/functional/Basic/81_lcm.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.272
+  },
+  {
+    "source": "testcase/functional/Basic/81_lcm.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.215
+  },
+  {
+    "source": "testcase/functional/Basic/82_var_defn.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.209
+  },
+  {
+    "source": "testcase/functional/Basic/82_var_defn.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.271
+  },
+  {
+    "source": "testcase/functional/Basic/83_const_var_defn.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.26
+  },
+  {
+    "source": "testcase/functional/Basic/83_const_var_defn.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.218
+  },
+  {
+    "source": "testcase/functional/Basic/84_comment2.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.213
+  },
+  {
+    "source": "testcase/functional/Basic/84_comment2.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.278
+  },
+  {
+    "source": "testcase/functional/Basic/85_add.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.231
+  },
+  {
+    "source": "testcase/functional/Basic/85_add.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.196
+  },
+  {
+    "source": "testcase/functional/Basic/86_sub.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.214
+  },
+  {
+    "source": "testcase/functional/Basic/86_sub.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.24
+  },
+  {
+    "source": "testcase/functional/Basic/87_if.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.195
+  },
+  {
+    "source": "testcase/functional/Basic/87_if.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.19
+  },
+  {
+    "source": "testcase/functional/Basic/88_if2.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.255
+  },
+  {
+    "source": "testcase/functional/Basic/88_if2.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.211
+  },
+  {
+    "source": "testcase/functional/Basic/89_comment2.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.206
+  },
+  {
+    "source": "testcase/functional/Basic/89_comment2.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.207
+  },
+  {
+    "source": "testcase/functional/Basic/8_stmt_expr.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.267
+  },
+  {
+    "source": "testcase/functional/Basic/8_stmt_expr.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.21
+  },
+  {
+    "source": "testcase/functional/Basic/90_bubble_sort.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.218
+  },
+  {
+    "source": "testcase/functional/Basic/90_bubble_sort.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.295
+  },
+  {
+    "source": "testcase/functional/Basic/91_merge_sort.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.264
+  },
+  {
+    "source": "testcase/functional/Basic/91_merge_sort.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.267
+  },
+  {
+    "source": "testcase/functional/Basic/92_cycle_find.sy",
+    "level": 0,
+    "compiler_stderr": "Warning: function main has no return; defaulting to zero\n",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.331
+  },
+  {
+    "source": "testcase/functional/Basic/92_cycle_find.sy",
+    "level": 1,
+    "compiler_stderr": "Warning: function main has no return; defaulting to zero\n",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.593
+  },
+  {
+    "source": "testcase/functional/Basic/93_dom_tree.sy",
+    "level": 0,
+    "compiler_stderr": "Warning: function main has no return; defaulting to zero\n",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.322
+  },
+  {
+    "source": "testcase/functional/Basic/93_dom_tree.sy",
+    "level": 1,
+    "compiler_stderr": "Warning: function main has no return; defaulting to zero\n",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.452
+  },
+  {
+    "source": "testcase/functional/Basic/94_linked_list.sy",
+    "level": 0,
+    "compiler_stderr": "Warning: function main has no return; defaulting to zero\n",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.318
+  },
+  {
+    "source": "testcase/functional/Basic/94_linked_list.sy",
+    "level": 1,
+    "compiler_stderr": "Warning: function main has no return; defaulting to zero\n",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.624
+  },
+  {
+    "source": "testcase/functional/Basic/95_shortcircuit_and.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.21
+  },
+  {
+    "source": "testcase/functional/Basic/95_shortcircuit_and.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.209
+  },
+  {
+    "source": "testcase/functional/Basic/96_shortcircuit_or.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.23
+  },
+  {
+    "source": "testcase/functional/Basic/96_shortcircuit_or.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.225
+  },
+  {
+    "source": "testcase/functional/Basic/97_h-1-01.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.276
+  },
+  {
+    "source": "testcase/functional/Basic/97_h-1-01.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.302
+  },
+  {
+    "source": "testcase/functional/Basic/98_h-4-01.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.266
+  },
+  {
+    "source": "testcase/functional/Basic/98_h-4-01.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.256
+  },
+  {
+    "source": "testcase/functional/Basic/99_h-9-01.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.273
+  },
+  {
+    "source": "testcase/functional/Basic/99_h-9-01.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.285
+  },
+  {
+    "source": "testcase/functional/Basic/9_if_test2.sy",
+    "level": 0,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.233
+  },
+  {
+    "source": "testcase/functional/Basic/9_if_test2.sy",
+    "level": 1,
+    "compiler_stderr": "",
+    "status": "PASS",
+    "expected": "",
+    "actual": "",
+    "seconds": 0.232
+  }
+]

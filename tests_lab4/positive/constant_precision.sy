@@ -1,0 +1,13 @@
+// int 常量不能先变成 float；乘法保留精确低 32 位；浮点负零必须保留符号。
+int main()
+{
+    const int a = 2147483647 - 1;
+    const int b = 2147483647 * 2147483647;
+    float     z = 0.0;
+    putint(a);
+    putch(32);
+    putint(b);
+    putch(32);
+    putfloat(-z);
+    return 0;
+}

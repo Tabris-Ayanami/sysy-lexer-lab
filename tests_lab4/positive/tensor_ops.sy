@@ -1,0 +1,19 @@
+// Lab 4 独立功能回归用例。预期结果见同名 .out。
+tensor int a[4] = {1, 2, 3, 4};
+int        main()
+{
+    tensor int b[4] = {5, 6, 7, 8};
+    tensor int c[4] = a + b * 2 + 10;
+    tensor int d[4] = a * b;
+    tensor int e[4] = a % 3;
+    tensor int f[4] = b / a;
+    tensor int g[4] = -a;
+    putarray(4, c);
+    putarray(4, d);
+    putarray(4, e);
+    putarray(4, f);
+    putarray(4, g);
+    a = b;
+    putarray(4, a);
+    return 0;
+}
