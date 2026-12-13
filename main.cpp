@@ -109,10 +109,12 @@ int main(int argc, char** argv)
         outStream = &outFile;
     }
 
-    cout << "Input file: " << inputFile << endl;
-    cout << "Step: " << step << endl;
-    cout << "Output: " << (outputFile.empty() ? "standard output" : outputFile) << endl;
-    cout << "Optimize level: " << optimizeLevel << endl;
+    // -S 允许把标准输出直接重定向到 .s 文件，避免状态信息混入汇编。
+    ostream& status = step == "-S" ? cerr : cout;
+    status << "Input file: " << inputFile << endl;
+    status << "Step: " << step << endl;
+    status << "Output: " << (outputFile.empty() ? "standard output" : outputFile) << endl;
+    status << "Optimize level: " << optimizeLevel << endl;
 
     ifstream       in(inputFile);
     istream*       inStream = &in;
@@ -327,7 +329,17 @@ int main(int argc, char** argv)
             goto cleanup_ast;
         }
 
-        tgt->runPipeline(&m, &backendModule, outStream);
+        // 未支持的 IR 要明确报错，不能把只写了一半的汇编当成编译成功。
+        try
+        {
+            tgt->runPipeline(&m, &backendModule, outStream);
+        }
+        catch (const std::exception& error)
+        {
+            cerr << "Target code generation failed: " << error.what() << endl;
+            ret = 1;
+            goto cleanup_ast;
+        }
 
         ret = 0;
     }

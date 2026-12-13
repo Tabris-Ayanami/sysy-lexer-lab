@@ -1,0 +1,23 @@
+// 优化后循环头的两个 phi 互相引用，必须先保留两个旧值再写回。
+int swap(int n)
+{
+    int a = 3;
+    int b = 7;
+    while (n > 0)
+    {
+        int old = a;
+        a = b;
+        b = old;
+        n = n - 1;
+    }
+    return a * 10 + b;
+}
+
+int main()
+{
+    putint(swap(3));
+    putch(10);
+    putint(swap(4));
+    putch(10);
+    return 0;
+}

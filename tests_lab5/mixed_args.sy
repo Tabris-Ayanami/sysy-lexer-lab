@@ -1,0 +1,16 @@
+// 八个浮点寄存器用完后，第九个 float 借用 a0。
+// 后续整数和数组指针挤满 a1~a7 后，剩余参数必须通过栈传入。
+float combine(float a, float b, float c, float d, float e, float f, float g, float h,
+              float i, int x, int y, int z, int u, int v, int w, int n, int data[], float j)
+{
+    return a+b+c+d+e+f+g+h+i + x+y+z+u+v+w+n + data[1] + j;
+}
+
+int main()
+{
+    int data[2] = {100, 20};
+    float result = combine(1, 2, 3, 4, 5, 6, 7, 8, 9.5, 1, 2, 3, 4, 5, 6, 7, data, 0.5);
+    putint(result);
+    putch(10);
+    return 0;
+}

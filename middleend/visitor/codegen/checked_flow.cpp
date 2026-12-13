@@ -97,6 +97,25 @@ namespace Lab
             {
                 Value val{{t.base, {}, false},
                     t.base == DataType::F32 ? static_cast<Operand*>(getImmeF32Operand(0)) : getImmeI32Operand(0)};
+                // 大数组的空缺元素依照语言规则补零。逐个展开会为每个元素产生一条
+                // GEP 和一条 store，改用已有的计数循环，避免生成几十万条重复指令。
+                // 只合并连续的空缺部分，保证显式初始化表达式仍按源码顺序执行。
+                if (!global && d->init && !t.scalar() && !values[k])
+                {
+                    size_t end = k + 1;
+                    while (end < values.size() && !values[end]) ++end;
+                    size_t length = end - k;
+                    if (length >= 32)
+                    {
+                        if (n->isConstDecl) saved.constants.insert(saved.constants.end(), length, val.value);
+                        Operand* start = element(v.address, t.base, getImmeI32Operand(int(k)));
+                        countedLoop(getImmeI32Operand(int(length)), [&](Operand* index) {
+                            emit(new StoreInst(t.base, val.value, element(start, t.base, index)));
+                        });
+                        k = end - 1;
+                        continue;
+                    }
+                }
                 if (values[k])
                 {
                     if (global || n->isConstDecl)
