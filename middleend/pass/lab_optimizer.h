@@ -3,7 +3,8 @@
 #include <middleend/pass.h>
 #include <functional>
 #include <set>
-#include <unordered_map>
+#include <map>
+#include <vector>
 namespace Lab
 {
     using namespace ME;
@@ -14,12 +15,19 @@ namespace Lab
     using Replacements = std::map<Operand*, Operand*>;
     Operand* resolve(Operand* value, Replacements& replacements);
     void     replaceUses(Function& f, Replacements& replacements);
+    // 删除集合中的指令，调用前先替换掉它们的使用位置。
+    void eraseInstructions(Function& function, const std::set<Instruction*>& removed);
     bool     removable(Instruction* i);
     struct Graph
     {
-        std::map<Id, std::set<Id>> next, prev, children, frontier;
+        // CFG 描述程序能往哪里走，支配树描述到达某块前必须经过哪些块。
+        std::map<Id, std::set<Id>> next;      // 后继块
+        std::map<Id, std::set<Id>> prev;      // 前驱块
+        std::map<Id, std::set<Id>> children;  // 支配树中的直接子节点
+        std::map<Id, std::set<Id>> frontier;  // 支配边界，用于放置 phi
+        // idom[B] 是 B 最近的严格支配者，入口约定指向自己。
         std::map<Id, Id>           idom;
-        std::vector<Id>            rpo;
+        std::vector<Id>            rpo;  // 从入口深搜得到的逆后序，只包含可达块
         explicit Graph(Function& f);
         void dominators();
         bool dominates(Id a, Id b) const;
