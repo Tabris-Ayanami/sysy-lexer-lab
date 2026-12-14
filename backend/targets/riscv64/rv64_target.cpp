@@ -8,6 +8,7 @@ namespace BE::Targeting::RV64
     {
         struct AutoRegister
         {
+            // 李易洲2414107
             // 保留框架原有的三个命令行别名。
             AutoRegister()
             {
@@ -18,6 +19,7 @@ namespace BE::Targeting::RV64
         } s_auto_register;
     }
 
+    // 李易洲2414107
     // -S 从这里进入。栈槽在选择指令前已经确定，可以直接从实验四 IR 输出汇编。
     // 框架的 MIR、DAG 和线性扫描是另一条可选实现路径，这里保留统一的 Target 接口。
     void Target::runPipeline(ME::Module* ir, BE::Module*, std::ostream* out)

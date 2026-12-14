@@ -6,6 +6,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 
 
+# 李易洲2414107
 def check(source, level, work):
     """生成 RV64 汇编、链接课程库并实际运行，同时检查标准输出和退出码。"""
     assembly = work / "program.s"
@@ -28,6 +29,7 @@ def check(source, level, work):
     return True
 
 
+# 李易洲2414107
 def main():
     """复用已有样例和标准答案。全部中间文件写入临时目录，避免覆盖教师脚本的文件。"""
     cases = []

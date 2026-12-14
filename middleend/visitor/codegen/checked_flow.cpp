@@ -90,13 +90,26 @@ namespace Lab
                 continue;
             }
             if (!t.scalar() && dynamic_cast<A::Initializer*>(d->init)) fail(d, "array requires braces");
-            auto       values = flatten(d->init, t.shape);
             A::VarAttr attr;
             attr.arrayDims = t.shape;
+            // 未写初值的局部数组只分配空间。局部数组写了 {} 则仍须执行下面的补零循环。
+            if (!global && !t.scalar() && !d->init) continue;
+
+            // 普通全局数组省略初值或使用 {} 时，只保留维度，交给 .bss 或 zeroinitializer 补零。
+            // const 数组仍按原流程记录元素，供后续常量表达式按下标读取。
+            auto list = dynamic_cast<A::InitializerList*>(d->init);
+            bool emptyList = list && list->init_list->empty();
+            if (global && !n->isConstDecl && !t.scalar() && (!d->init || emptyList))
+            {
+                module.globalVars.push_back(new GlbVarDeclInst(t.base, l->entry->getName(), attr));
+                continue;
+            }
+            auto values = flatten(d->init, t.shape);
             for (size_t k = 0; k < values.size(); ++k)
             {
                 Value val{{t.base, {}, false},
                     t.base == DataType::F32 ? static_cast<Operand*>(getImmeF32Operand(0)) : getImmeI32Operand(0)};
+                // 李易洲2414107
                 // 大数组的空缺元素依照语言规则补零。逐个展开会为每个元素产生一条
                 // GEP 和一条 store，改用已有的计数循环，避免生成几十万条重复指令。
                 // 只合并连续的空缺部分，保证显式初始化表达式仍按源码顺序执行。

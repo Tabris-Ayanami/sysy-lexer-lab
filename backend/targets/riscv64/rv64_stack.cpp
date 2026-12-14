@@ -8,12 +8,14 @@ namespace Lab::RV64
     using std::string;
     using std::to_string;
 
+    // 王璞2414006
     // 向上取整。例如 17 字节按 16 字节对齐后需要 32 字节。
     static int64_t alignUp(int64_t bytes, int64_t alignment)
     {
         return (bytes + alignment - 1) / alignment * alignment;
     }
 
+    // 王璞2414006
     // 保留单精度浮点数的原始位。比如 1.0f 的位模式是 0x3f800000，不能直接转成整数 1。
     static int32_t floatBits(float value)
     {
@@ -22,36 +24,73 @@ namespace Lab::RV64
         return bits;
     }
 
-    // 全局数组按行依次存放，每个 int 或 float 占四字节。连续的零合并为一条 .zero。
+    // 王璞2414006
+    // 全局数组按行依次存放，每个 int 或 float 占四字节。全零全局变量放入 .bss，
+    // 避免大数组在目标文件中展开成数百 MB 零字节；非零数组中的连续零合并为 .zero。
     static void emitGlobal(GlbVarDeclInst& global, std::ostream& out)
     {
-        out << "\n.data\n.balign 4\n.globl " << global.name << "\n" << global.name << ":\n";
         if (auto integer = dynamic_cast<ImmeI32Operand*>(global.init))
-            out << "    .word " << integer->value << '\n';
-        else if (auto number = dynamic_cast<ImmeF32Operand*>(global.init))
-            out << "    .word " << floatBits(number->value) << '\n';
-        else
         {
-            int64_t total = 1;
-            for (int dim : global.initList.arrayDims) total *= dim;
-            int64_t zeros = total - global.initList.initList.size();
-            int64_t pending = 0;
-            for (auto& element : global.initList.initList)
+            if (integer->value == 0)
             {
-                int32_t bits = global.dt == DataType::F32 ? floatBits(element.getFloat()) : element.getInt();
-                if (bits == 0)
-                {
-                    ++pending;
-                    continue;
-                }
-                if (pending) out << "    .zero " << pending * 4 << '\n';
-                pending = 0;
-                out << "    .word " << bits << '\n';
+                out << "\n.bss\n.balign 4\n.globl " << global.name << "\n" << global.name << ":\n    .zero 4\n";
+                return;
             }
-            if (pending + zeros > 0) out << "    .zero " << (pending + zeros) * 4 << '\n';
+            out << "\n.data\n.balign 4\n.globl " << global.name << "\n" << global.name << ":\n    .word "
+                << integer->value << '\n';
+            return;
         }
+        if (auto number = dynamic_cast<ImmeF32Operand*>(global.init))
+        {
+            int32_t bits = floatBits(number->value);
+            if (bits == 0)
+            {
+                out << "\n.bss\n.balign 4\n.globl " << global.name << "\n" << global.name << ":\n    .zero 4\n";
+                return;
+            }
+            out << "\n.data\n.balign 4\n.globl " << global.name << "\n" << global.name << ":\n    .word " << bits
+                << '\n';
+            return;
+        }
+
+        int64_t total = 1;
+        for (int dim : global.initList.arrayDims) total *= dim;
+        bool allZero = true;
+        for (auto& element : global.initList.initList)
+        {
+            int32_t bits = global.dt == DataType::F32 ? floatBits(element.getFloat()) : element.getInt();
+            if (bits != 0)
+            {
+                allZero = false;
+                break;
+            }
+        }
+        if (allZero)
+        {
+            out << "\n.bss\n.balign 4\n.globl " << global.name << "\n" << global.name << ":\n    .zero " << total * 4
+                << '\n';
+            return;
+        }
+
+        out << "\n.data\n.balign 4\n.globl " << global.name << "\n" << global.name << ":\n";
+        int64_t zeros   = total - global.initList.initList.size();
+        int64_t pending = 0;
+        for (auto& element : global.initList.initList)
+        {
+            int32_t bits = global.dt == DataType::F32 ? floatBits(element.getFloat()) : element.getInt();
+            if (bits == 0)
+            {
+                ++pending;
+                continue;
+            }
+            if (pending) out << "    .zero " << pending * 4 << '\n';
+            pending = 0;
+            out << "    .word " << bits << '\n';
+        }
+        if (pending + zeros > 0) out << "    .zero " << (pending + zeros) * 4 << '\n';
     }
 
+    // 李易洲2414107
     // 全局数据只生成一次。每个函数使用独立的栈槽表和基本块标签。
     void generate(Module& module, std::ostream& output)
     {
@@ -61,6 +100,7 @@ namespace Lab::RV64
         output << "\n.section .note.GNU-stack,\"\",@progbits\n";
     }
 
+    // 王璞2414006
     // 栈向低地址增长。返回这块空间相对于 s0 的起始偏移。
     int64_t StackEmitter::reserve(int64_t bytes)
     {
@@ -68,6 +108,7 @@ namespace Lab::RV64
         return -used;
     }
 
+    // 王璞2414006
     // 第一遍只分配位置。寄存器槽统一用 8 字节，既能存整数也能存完整的 64 位指针。
     // alloca 的结果是地址，地址所指的对象还需要另分空间。
     void StackEmitter::planFrame()
@@ -92,6 +133,7 @@ namespace Lab::RV64
         }
     }
 
+    // 王璞2414006
     // addi 的立即数只有 12 位。大数组或大栈帧的偏移先装到专用临时寄存器 t6。
     void StackEmitter::address(string dest, string base, int64_t offset)
     {
@@ -101,6 +143,7 @@ namespace Lab::RV64
             out << "    li t6, " << offset << "\n    add " << dest << ", " << base << ", t6\n";
     }
 
+    // 王璞2414006
     // 生成一次访存。偏移超出指令范围时先算完整地址，再从 0(t6) 读写。
     void StackEmitter::memory(string op, string reg, string base, int64_t offset)
     {
@@ -113,6 +156,7 @@ namespace Lab::RV64
         out << "    " << op << " " << reg << ", " << offset << "(" << base << ")\n";
     }
 
+    // 王璞2414006
     // 把 IR 值取到整数寄存器。全局符号代表地址，真正的读取由 load 指令完成。
     void StackEmitter::read(Operand* value, string reg)
     {
@@ -130,12 +174,14 @@ namespace Lab::RV64
             throw std::runtime_error("Unsupported RV64 operand: " + value->toString());
     }
 
+    // 王璞2414006
     // 将物理寄存器写回栈槽。下一条指令可以马上复用这个物理寄存器。
     void StackEmitter::save(Operand* value, string reg)
     {
         memory("sd", reg, "s0", slots.at(value));
     }
 
+    // 王璞2414006
     // 浮点槽同样保留原始位。fmv 只搬运位，不改变数值。
     void StackEmitter::readFloat(Operand* value, string reg)
     {
@@ -143,6 +189,7 @@ namespace Lab::RV64
         out << "    fmv.w.x " << reg << ", t5\n";
     }
 
+    // 王璞2414006
     // 与 readFloat 相反，取出浮点寄存器的低 32 位并存回统一的栈槽。
     void StackEmitter::saveFloat(Operand* value, string reg)
     {
@@ -150,6 +197,7 @@ namespace Lab::RV64
         save(value, "t5");
     }
 
+    // 王璞2414006
     // 调用者和被调用者按相同顺序安排参数。浮点先用 fa0~fa7，用尽后按整数规则传递。
     // 整数和指针先用 a0~a7，其余参数依次放在调用时 sp、sp+8、sp+16 等位置。
     void StackEmitter::arguments(const CallInst::argList& args, bool incoming)
@@ -188,6 +236,7 @@ namespace Lab::RV64
         }
     }
 
+    // 王璞2414006
     // 所有跨调用的值都已写回栈中。调用前留出足够的额外参数空间并保持 16 字节对齐。
     void StackEmitter::call(CallInst& inst)
     {
@@ -208,6 +257,7 @@ namespace Lab::RV64
         else save(inst.res, "a0");
     }
 
+    // 王璞2414006
     // 返回时以 s0 找回调用前的栈顶，一次释放固定空间和运行时分配的张量。
     void StackEmitter::finish(RetInst& inst)
     {
@@ -216,6 +266,7 @@ namespace Lab::RV64
         out << "    mv sp, s0\n    ld ra, -8(sp)\n    ld s0, -16(sp)\n    ret\n";
     }
 
+    // 王璞2414006
     // 保存返回地址和原来的帧指针，然后按基本块顺序翻译。块间控制流由显式跳转决定。
     void StackEmitter::run()
     {

@@ -1,5 +1,6 @@
 #include <middleend/module/ir_instruction.h>
 #include <debug.h>
+#include <cmath>
 #include <numeric>
 #include <sstream>
 
@@ -85,7 +86,8 @@ namespace ME
                 if (initVal.type == FE::AST::floatType)
                 {
                     float fv = initVal.getFloat();
-                    if (fv != 0.0f) allZero = false;
+                    // 负零与正零数值相等，但符号位不同，不能用全零内存代替。
+                    if (fv != 0.0f || std::signbit(fv)) allZero = false;
                 }
                 if (!allZero) break;
             }
@@ -98,7 +100,8 @@ namespace ME
             }
         }
 
-        if (beginPos == endPos)
+        // 只有所有维度都已输出才是标量。长度为 1 的数组仍需保留方括号。
+        if (dimDph == v.arrayDims.size())
         {
             switch (type)
             {

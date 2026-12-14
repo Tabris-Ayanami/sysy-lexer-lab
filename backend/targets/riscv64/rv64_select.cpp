@@ -3,6 +3,7 @@
 
 namespace Lab::RV64
 {
+    // 王璞2414006
     // 静态数组在栈帧中已有位置。动态张量要等运行时才知道元素总数。
     void StackEmitter::allocate(AllocaInst& inst)
     {
@@ -20,6 +21,7 @@ namespace Lab::RV64
         save(inst.res, "t0");
     }
 
+    // 王璞2414006
     // GEP 只计算地址。例如 a[2][3] 的下标 (0,i,j) 分别乘以 24、12、4 字节。
     // 实验三也会先算好线性下标 i*3+j，这时 dims 为空，只需乘以 4。
     void StackEmitter::element(GEPInst& inst)
@@ -38,6 +40,7 @@ namespace Lab::RV64
         save(inst.res, "t0");
     }
 
+    // 李易洲2414107
     // SysY int 是 32 位，用带 w 后缀的指令截断并符号扩展。浮点运算使用单精度 .s。
     void StackEmitter::arithmetic(ArithmeticInst& inst)
     {
@@ -65,6 +68,7 @@ namespace Lab::RV64
         }
     }
 
+    // 李易洲2414107
     // 相等判断用异或后判零。大于可以交换左右操作数，大于等于可以对小于取反。
     void StackEmitter::compare(IcmpInst& inst)
     {
@@ -86,6 +90,7 @@ namespace Lab::RV64
         save(inst.res, "t2");
     }
 
+    // 李易洲2414107
     // 浮点比较的结果仍是整数 0 或 1。UNE 对相等取反，任意一方是 NaN 时结果也为真。
     void StackEmitter::compareFloat(FcmpInst& inst)
     {
@@ -104,12 +109,14 @@ namespace Lab::RV64
         save(inst.res, "t2");
     }
 
+    // 王璞2414006
     // 不同函数的块号会重复，所以局部标签中还要包含函数名。
     std::string StackEmitter::label(size_t id) const
     {
         return ".L" + function.funcDef->funcName + "_" + std::to_string(id);
     }
 
+    // 王璞2414006
     // phi 依据实际经过的前驱边取值。先读完所有旧值，再一起写入新槽。
     // 例如循环中的 x,y 交换，如果直接写 x=y 再写 y=x，就会丢掉原来的 x。
     void StackEmitter::jump(size_t from, Operand* target)
@@ -129,9 +136,11 @@ namespace Lab::RV64
             memory("ld", "t0", "s0", phiTemps[i]);
             save(destinations[i], "t0");
         }
-        out << "    j " << label(to) << '\n';
+        // j 的范围只有约 ±1 MiB。tail 用临时寄存器做远跳转，不改写返回地址 ra。
+        out << "    tail " << label(to) << '\n';
     }
 
+    // 王璞2414006
     // 第二遍逐条选择指令。t0、t1 放输入，t2 放结果；t5 和 t6 留给浮点搬运和大偏移。
     void StackEmitter::select(size_t block, Instruction* inst)
     {
@@ -173,11 +182,12 @@ namespace Lab::RV64
         }
         else if (auto branch = dynamic_cast<BrCondInst*>(inst))
         {
-            // 数字标签 1f 表示下一个 1:。只有被选中的边才会执行其 phi 赋值。
+            // 短分支只跨过一条远跳转，避免大量 phi 拷贝使分支距离超限。
+            // 1f 和 2f 分别指向后面最近的 1: 和 2:，每次只执行一组拷贝。
             read(branch->cond, "t0");
-            out << "    beqz t0, 1f\n";
+            out << "    bnez t0, 1f\n    tail 2f\n1:\n";
             jump(block, branch->trueTar);
-            out << "1:\n";
+            out << "2:\n";
             jump(block, branch->falseTar);
         }
         else if (auto branch = dynamic_cast<BrUncondInst*>(inst)) jump(block, branch->target);

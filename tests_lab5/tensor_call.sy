@@ -1,12 +1,15 @@
 // 参数的首维由调用者传入。动态张量计算完成后还要能正常调用其他函数。
+// 李易洲2414107
 float sum(float x, float y) { return x + y; }
 
+// 李易洲2414107
 float calculate(tensor float x[], tensor float y[])
 {
     y = x * 2.0 + y;
     return sum(y[0], y[2]);
 }
 
+// 李易洲2414107
 int main()
 {
     tensor float a[3] = {0.5, 1.5, 2.5};

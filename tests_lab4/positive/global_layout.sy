@@ -1,0 +1,17 @@
+// 李易洲2414107
+// 长度为 1 的维度也要保留。全局数组的负零必须保留符号位。
+int column[2][1] = {{2}, {3}};
+float zeros[2] = {-0.0, 0.0};
+int empty[2048][1024];
+int cleared[1024][1024] = {};
+
+int main()
+{
+    putint(column[1][0] + empty[2047][1023] + cleared[1023][1023]);
+    putch(10);
+    putfloat(zeros[0]);
+    putch(10);
+    putfloat(zeros[1]);
+    putch(10);
+    return 0;
+}

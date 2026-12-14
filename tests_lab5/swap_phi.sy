@@ -1,4 +1,5 @@
 // 优化后循环头的两个 phi 互相引用，必须先保留两个旧值再写回。
+// 李易洲2414107
 int swap(int n)
 {
     int a = 3;
@@ -13,6 +14,7 @@ int swap(int n)
     return a * 10 + b;
 }
 
+// 李易洲2414107
 int main()
 {
     putint(swap(3));

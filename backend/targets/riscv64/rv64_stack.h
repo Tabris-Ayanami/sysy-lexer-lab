@@ -12,6 +12,7 @@ namespace Lab::RV64
 {
     using namespace ME;
 
+    // 李易洲2414107
     // 发射整个模块，输出可由 RISC-V 汇编器直接处理的文本。
     void generate(Module& module, std::ostream& output);
 
@@ -47,6 +48,7 @@ namespace Lab::RV64
         void select(size_t block, Instruction* inst);
 
       public:
+        // 王璞2414006
         // 每个函数独立规划栈帧，递归调用时也不会共用局部变量。
         StackEmitter(Function& f, std::ostream& stream) : function(f), out(stream) {}
         void run();

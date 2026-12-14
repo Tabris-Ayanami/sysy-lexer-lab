@@ -109,6 +109,7 @@ int main(int argc, char** argv)
         outStream = &outFile;
     }
 
+    // 李易洲2414107
     // -S 允许把标准输出直接重定向到 .s 文件，避免状态信息混入汇编。
     ostream& status = step == "-S" ? cerr : cout;
     status << "Input file: " << inputFile << endl;
@@ -329,6 +330,7 @@ int main(int argc, char** argv)
             goto cleanup_ast;
         }
 
+        // 李易洲2414107
         // 未支持的 IR 要明确报错，不能把只写了一半的汇编当成编译成功。
         try
         {
