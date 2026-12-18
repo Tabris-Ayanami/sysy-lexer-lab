@@ -331,7 +331,7 @@ namespace Lab
                   << '\n';
         };
         // 每个阶段对模块内的所有函数运行同一种优化，再统一保存结果。
-        auto stage = [&](const std::string& name, void (*pass)(Function&)) {
+        auto stage = [&](const std::string& name, std::function<void(Function&)> pass) {
             LabFunctionPass current(pass);
             current.runOnModule(m);
             snapshot(name);
@@ -339,17 +339,22 @@ namespace Lab
         snapshot("00_before");
         stage("01_cfg_cleanup", cleanup);
         stage("02_mem2reg", mem2reg);
+        // 参数已经提升为 SSA 值，递归调用的实参可以直接作为循环回边的输入。
+        stage("02a_tco", tailRecursion);
+        Effects effects(m);
         // 常量传播可能使分支消失，清理后又能发现新的相同表达式。
         for (int round = 0; round < 2; ++round)
         {
             std::string prefix = round == 0 ? "03" : "04";
-            stage(prefix + "a_memory", localMemory);
+            // 先处理同一块内的重复访问，再检查跨越分支和回边的访问。
+            stage(prefix + "a_memory", [&](Function& f) { localMemory(f, effects); });
+            stage(prefix + "a_memory_global", [&](Function& f) { globalMemory(f, effects); });
             stage(prefix + "b_sccp", sccp);
             stage(prefix + "c_cleanup", cleanup);
             stage(prefix + "d_cse", commonExpressions);
             stage(prefix + "e_dce", deadCode);
         }
-        stage("05_licm", loopInvariants);
+        stage("05_licm", [&](Function& f) { loopInvariants(f, effects); });
         stage("06_cse", commonExpressions);
         stage("07_dce", deadCode);
         stage("08_final", cleanup);

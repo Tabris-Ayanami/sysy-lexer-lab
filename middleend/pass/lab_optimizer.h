@@ -37,16 +37,39 @@ namespace Lab
     void deadCode(Function& f);
     void sccp(Function& f);
     void commonExpressions(Function& f);
-    void loopInvariants(Function& f);
-    void localMemory(Function& f);
+    void tailRecursion(Function& f);
+    // 函数名只在本模块内有效。每次编译重新分析，避免不同模块互相影响。
+    struct Effects
+    {
+        std::set<std::string> pure;  // 结果只依赖参数，不读写内存
+        std::set<std::string> safe;  // 还保证可以在原本不执行的路径上提前计算
+        std::map<Operand*, size_t> globalSizes;  // 全局对象的元素个数
+        explicit Effects(Module& module);
+    };
+    // 读写同一地址、可能互相覆盖、允许提前读取，是三种不同的判断。
+    class Addresses
+    {
+        std::map<Operand*, size_t> sizes;
+        std::map<Operand*, Operand*> representative, base;
+        std::map<Operand*, int> offsets;
+
+      public:
+        Addresses(Function& f, const Effects& effects);
+        Operand* key(Operand* p) const;
+        bool mayAlias(Operand* a, Operand* b) const;
+        bool inBounds(Operand* p) const;
+    };
+    void loopInvariants(Function& f, const Effects& effects);
+    void localMemory(Function& f, const Effects& effects);
+    void globalMemory(Function& f, const Effects& effects);
     void optimize(Module& m);
     // 适配教师 FunctionPass 接口；算法仍保留为短函数，便于逐个阅读和单独运行。
     class LabFunctionPass final : public ME::FunctionPass
     {
-        void (*action)(Function&);
+        std::function<void(Function&)> action;
 
       public:
-        explicit LabFunctionPass(void (*fn)(Function&)) : action(fn) {}
+        explicit LabFunctionPass(std::function<void(Function&)> fn) : action(fn) {}
         void runOnFunction(Function& function) override { action(function); }
     };
     // 常量折叠只接受没有未定义行为的运算，不能把除零等情况算成普通数字。

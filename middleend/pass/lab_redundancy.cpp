@@ -75,44 +75,6 @@ namespace Lab
         replaceUses(f, replacements);
         eraseInstructions(f, remove);
     }
-    // 局部访存转发：同一块内，相同地址最近一次 store 的值可直接用于 load。
-    // 遇到任意其他写入或函数调用就清空缓存，保守处理未知别名，绝不猜测调用无副作用。
-    void localMemory(Function& f)
-    {
-        Replacements           replacements;
-        std::set<Instruction*> remove;
-        for (auto& [id, b] : f.blocks)
-        {
-            std::map<std::pair<DataType, Operand*>, Operand*> known;
-            for (auto i : b->insts)
-            {
-                uses(i, [&](Operand*& p) { p = resolve(p, replacements); });
-                if (auto st = dynamic_cast<StoreInst*>(i))
-                {
-                    // 不同地址也可能指向同一片内存，所以写入后只记住刚写的值。
-                    known.clear();
-                    known[{st->dt, st->ptr}] = st->val;
-                }
-                else if (auto ld = dynamic_cast<LoadInst*>(i))
-                {
-                    auto k = std::make_pair(ld->dt, ld->ptr);
-                    if (known.count(k))
-                    {
-                        replacements[ld->res] = known[k];
-                        remove.insert(ld);
-                    }
-                    else
-                        // 第一次读取记下结果，后续相同类型、相同地址的读取可直接复用。
-                        known[k] = ld->res;
-                }
-                else if (dynamic_cast<CallInst*>(i))
-                    known.clear();
-            }
-        }
-        replaceUses(f, replacements);
-        eraseInstructions(f, remove);
-    }
-
     using Loop = std::set<Id>;
     using Definitions = std::map<Operand*, Id>;
 
@@ -144,11 +106,50 @@ namespace Lab
         return loops;
     }
 
-    // 循环可能执行零次，因此先排除有副作用或提前执行可能出错的指令。
-    // 参数和常量没有块内定义，其余输入必须全部来自循环外。
-    static bool canHoist(Instruction* inst, const Loop& loop, const Definitions& defined)
+    // 先看完整个循环再移动指令。即使写操作在另一个分支，也可能改变下一轮读到的值。
+    struct LoopMemory
     {
-        if (!pure(inst)) return false;
+        const Effects& effects;
+        const Addresses& addresses;
+        std::set<Operand*> writes;
+        bool unknownWrite = false;
+
+        LoopMemory(Function& f, const Loop& loop, const Effects& info, const Addresses& addr)
+            : effects(info), addresses(addr)
+        {
+            for (Id id : loop)
+            {
+                for (Instruction* inst : f.blocks.at(id)->insts)
+                {
+                    if (auto store = dynamic_cast<StoreInst*>(inst)) writes.insert(store->ptr);
+                    if (auto call = dynamic_cast<CallInst*>(inst))
+                        if (!effects.pure.count(call->funcName)) unknownWrite = true;
+                }
+            }
+        }
+
+        // 循环可能执行零次。地址既要保证可读，又要保证整个循环中对应的值不变。
+        bool safeLoad(Operand* ptr) const
+        {
+            if (unknownWrite || !addresses.inBounds(ptr)) return false;
+            for (auto other : writes)
+                if (addresses.mayAlias(ptr, other)) return false;
+            return true;
+        }
+    };
+
+    // 先判断提前执行是否安全，再检查所有输入是否都在循环外定义。
+    static bool canHoist(Instruction* inst, const Loop& loop, const Definitions& defined, const LoopMemory& memory)
+    {
+        if (auto load = dynamic_cast<LoadInst*>(inst))
+        {
+            if (!memory.safeLoad(load->ptr)) return false;
+        }
+        else if (auto call = dynamic_cast<CallInst*>(inst))
+        {
+            if (!call->res || !memory.effects.safe.count(call->funcName)) return false;
+        }
+        else if (!pure(inst)) return false;
         if (inst->opcode == ME::Operator::DIV || inst->opcode == ME::Operator::MOD) return false;
         if (dynamic_cast<FP2SIInst*>(inst)) return false;
 
@@ -161,7 +162,8 @@ namespace Lab
     }
 
     // 扫描一次循环，返回是否移动过指令。移动后立即更新定义位置。
-    static bool hoistOnce(Function& function, const Loop& loop, Id preheader, Definitions& defined)
+    static bool hoistOnce(Function& function, const Loop& loop, Id preheader, Definitions& defined,
+                          const LoopMemory& memory)
     {
         bool changed = false;
         auto& target = function.blocks.at(preheader)->insts;
@@ -171,7 +173,7 @@ namespace Lab
             for (auto it = instructions.begin(); it != instructions.end();)
             {
                 Instruction* inst = *it;
-                if (!canHoist(inst, loop, defined))
+                if (!canHoist(inst, loop, defined, memory))
                 {
                     ++it;
                     continue;
@@ -187,12 +189,13 @@ namespace Lab
     }
 
     // 循环不变量外提。例如 a、b 循环内不变，可以提前计算 a*b+a。
-    void loopInvariants(Function& function)
+    void loopInvariants(Function& function, const Effects& effects)
     {
         Graph graph(function);
         graph.dominators();
         auto loops = findLoops(graph);
         if (loops.empty()) return;
+        Addresses addresses(function, effects);
 
         // 整个函数只建一次定义表，处理嵌套循环时沿用更新后的结果。
         Definitions defined;
@@ -220,7 +223,8 @@ namespace Lab
             }
             // 只使用已有的唯一前置块，且它不能跳到其他地方。
             if (outside.size() != 1 || graph.next[outside.front()].size() != 1) continue;
-            while (hoistOnce(function, loop, outside.front(), defined))
+            LoopMemory memory(function, loop, effects, addresses);
+            while (hoistOnce(function, loop, outside.front(), defined, memory))
             {
                 // 乘法移出后，依赖它的加法也可能变成循环不变量。
             }
